@@ -1,0 +1,58 @@
+{
+  "paws/train": {
+    "file": "data/paws/train.jsonl.gz",
+    "text_included": true,
+    "rows": 39943,
+    "negative": 21788,
+    "positive": 18155
+  },
+  "paws/validation": {
+    "file": "data/paws/validation.jsonl.gz",
+    "text_included": true,
+    "rows": 7149,
+    "negative": 3867,
+    "positive": 3282
+  },
+  "paws/test": {
+    "file": "data/paws/test.jsonl.gz",
+    "text_included": true,
+    "rows": 8000,
+    "negative": 4464,
+    "positive": 3536
+  },
+  "mn60k/train": {
+    "file": "data/mn60k/train.jsonl.gz",
+    "text_included": true,
+    "rows": 54000,
+    "negative": 27000,
+    "positive": 27000
+  },
+  "mn60k/test": {
+    "file": "data/mn60k/test.jsonl.gz",
+    "text_included": true,
+    "rows": 6000,
+    "negative": 3000,
+    "positive": 3000
+  },
+  "montree/train": {
+    "file": "data/montree/train.csv",
+    "text_included": false,
+    "rows": 45083,
+    "negative": 674,
+    "positive": 44409
+  },
+  "montree/test": {
+    "file": "data/montree/test.csv",
+    "text_included": false,
+    "rows": 4917,
+    "negative": 71,
+    "positive": 4846
+  },
+  "montree_positive/test": {
+    "file": "data/montree_positive/test.csv",
+    "text_included": false,
+    "rows": 4917,
+    "negative": 0,
+    "positive": 4917
+  }
+}

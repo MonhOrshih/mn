@@ -1,0 +1,4 @@
+﻿method,threshold,dev_n,dev_correct
+word_dice,0.7692307692307693,7149,4465
+word_tfidf,0.78104570875,7149,4407
+char_tfidf,0.783011853503,7149,4623
