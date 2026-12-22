@@ -1,0 +1,60 @@
+{
+  "dataset": "PAWS-Wiki Labeled (Final)",
+  "publisher": "https://github.com/google-research-datasets/paws#paws-wiki",
+  "source_revision": "161ece9501cf0a11f3e48bd356eaa82de46d6a09",
+  "splits": {
+    "train": {
+      "rows": 49401,
+      "labels": {
+        "0": 27572,
+        "1": 21829
+      },
+      "sha256": "66ecbfec54d3ad51268a7acc117738bacb395d1a0c688568d5226c1a54cd0539"
+    },
+    "dev": {
+      "rows": 8000,
+      "labels": {
+        "0": 4461,
+        "1": 3539
+      },
+      "sha256": "d824d550aa48c312967c89b102573f3452a62463a1d61e9eb840ed6ca996fe21"
+    },
+    "test": {
+      "rows": 8000,
+      "labels": {
+        "0": 4464,
+        "1": 3536
+      },
+      "sha256": "03d236378ee4e2e034399f29cf3cc6b35602b219926136f2ae8072f6440d226d"
+    }
+  },
+  "models": {
+    "mbert": {
+      "model": "google-bert/bert-base-multilingual-cased",
+      "revision": "3f076fdb1ab68d5b2880cb87a0886f315b8146f8",
+      "seed": 42,
+      "epochs": 3,
+      "selected_epoch": 3,
+      "lr": 2e-05,
+      "effective_batch": 32
+    },
+    "xlmr": {
+      "model": "FacebookAI/xlm-roberta-base",
+      "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+      "seed": 42,
+      "epochs": 3,
+      "selected_epoch": 3,
+      "lr": 2e-05,
+      "effective_batch": 32
+    },
+    "gemma": {
+      "model": "google/embeddinggemma-2",
+      "revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
+      "seed": 42,
+      "epochs": 3,
+      "selected_epoch": 1,
+      "lr": 2e-05,
+      "effective_batch": 64
+    }
+  }
+}

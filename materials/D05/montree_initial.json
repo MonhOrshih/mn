@@ -1,0 +1,65 @@
+{
+  "input_sha256": "a9122c5dc924613b64337d2d9712db463e91df39f51db138fdccea1d303cfba3",
+  "policy": "random_rows",
+  "seed": 42,
+  "selection": "random.Random(42).sample(range(50000), 5000) in original CSV data row order, without replacement; preserve the historical MN60k and PAWS splits. Connected components used for diagnostics only.",
+  "rows": 50000,
+  "normalization": "Unicode NFKC, casefold, word characters, single spaces",
+  "internal_train_test_overlap": {
+    "shared_sentences": 4717,
+    "shared_unordered_pairs": 0,
+    "shared_left_sentences": 2516,
+    "test_rows_with_training_endpoint": 3426,
+    "test_rows_with_training_pair": 0
+  },
+  "cross_corpus_opposite_split_overlap": {
+    "train": {
+      "shared_sentences": 2412,
+      "shared_unordered_pairs": 7,
+      "shared_components": 581,
+      "montree_rows_in_shared_components": 4424,
+      "opposite_mn60k_rows_in_shared_components": 5810,
+      "montree_rows_with_shared_endpoint": 3928,
+      "montree_rows_with_shared_pair": 7,
+      "opposite_mn60k_rows_with_shared_endpoint": 5047,
+      "opposite_mn60k_rows_with_shared_pair": 7
+    },
+    "test": {
+      "shared_sentences": 3688,
+      "shared_unordered_pairs": 7,
+      "shared_components": 2693,
+      "montree_rows_in_shared_components": 4507,
+      "opposite_mn60k_rows_in_shared_components": 26960,
+      "montree_rows_with_shared_endpoint": 3970,
+      "montree_rows_with_shared_pair": 7,
+      "opposite_mn60k_rows_with_shared_endpoint": 11643,
+      "opposite_mn60k_rows_with_shared_pair": 7
+    }
+  },
+  "splits": {
+    "train": {
+      "file": "train.jsonl",
+      "sha256": "3b840137eba579b1a915867a5f5cc990337a16fdc12019d0585eb8cf7e9c9041",
+      "pairs": 45000,
+      "labels": {
+        "0": 676,
+        "1": 44324
+      },
+      "sources": 29428,
+      "groups": 5807,
+      "csv_sha256": "5bd52740c1e9d9d2399336712d96d9ae8b46d85f8299fb63fb4f998219e8ca9e"
+    },
+    "test": {
+      "file": "test.jsonl",
+      "sha256": "242d0eca7274e63e574178b0c6a433600e2d0aa2ec48394aead1264a8f2dc451",
+      "pairs": 5000,
+      "labels": {
+        "0": 69,
+        "1": 4931
+      },
+      "sources": 4691,
+      "groups": 2996,
+      "csv_sha256": "769726af43ff38ffff29b650f101619bb60b7111789dd82a57fa9748ca3061c3"
+    }
+  }
+}

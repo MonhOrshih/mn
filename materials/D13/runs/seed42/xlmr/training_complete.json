@@ -1,0 +1,84 @@
+{
+  "success": true,
+  "signature": {
+    "model": "xlmr",
+    "dataset": "paws_montree_mn60k",
+    "classes": [
+      "not_paraphrase",
+      "paraphrase"
+    ],
+    "train_rows": 139026,
+    "labels_0_1": [
+      49462,
+      89564
+    ],
+    "source_counts": {
+      "paws": 39943,
+      "montree": 45083,
+      "mn60k": 54000
+    },
+    "train_data_sha256": "6cbd838e41ebff46c65ffd6e529913da551878ab3b13c39aab97f934e9874c4f",
+    "base_sha256": "6fd4797bc397c3b8b55d6bb5740366b57e6a3ce91c04c77f22aafc0c128e6feb",
+    "tokenizer_sha256": "a898ea75433890f6610f4e470b8ebeb0c21dce5c8dd61f892eb09eb5919d2e2c",
+    "train_token_receipt_sha256": "60554ca5815201958d2655f672f940ab1e8c03edfe530d38588f868d00a69302",
+    "epoch_permutation_sha256": [
+      "a4325e6a33e1af6e01a9f2af03fc932cad9f37bde03cd68f6b31f84ccf75eac5",
+      "b9e9edd5a316e1df6cbd432781d46386af3e85d5d0467c8298c0b1a75c71c552",
+      "fc9e52ca6d4d2d9d4f2c3d3621f64c9112cd5cbdc9e55787b18c2afda157b9b5",
+      "94e24ea9e50f5789cdb383ba0677922b60d6f723094d373bd258147f94a9052e",
+      "c501e102292147c63a981819178771c5822fa8c827cae92834a3364dcdc3040e"
+    ],
+    "steps_per_epoch": 2173,
+    "capacity": 2000,
+    "seed": 42,
+    "epochs": 5,
+    "effective_batch": 64,
+    "optimization_steps": 10865,
+    "learning_rate": 2e-05,
+    "loss": "class-weighted CE on present classes",
+    "schedule": {
+      "type": "linear warmup, cosine to positive floor, zero after final update",
+      "minimum_applied_rate_ratio": 0.01,
+      "warmup_steps": 130,
+      "cycle_steps": 2173,
+      "repeated_each_epoch": true
+    },
+    "training_code": {
+      "multi_epoch.py@training": "62465ba8ff3875448fadb3dac8a62c265211525a1849130350c7c2c3462453c4",
+      "train.py@training": "a01587d5af2c1510468cb3e87897f3ab4dc15aa47dbb9a63ac8ae8e8355d5750",
+      "inputs.py@code": "ad3acc43c436d962f7cd40905b6790c2366df957296a169fb459590d7225fc8f",
+      "train_xlmr.py@XLMR-Gemma2-three-tests": "2da57ef8d666e4311acaec3d5219c7f3325352a3b287e89094bfb9b635fc4201",
+      "train_joint.py@PAWS-SNLI-MonTree": "76d470eaedda72cb86f80c46a810ea8baf1301d6301a01fd20703608bd5805ed",
+      "train_positive.py@mBERT-MonTree-positive-Test-A": "9344386683333c6f77d23ac0545b8467f33e2241a067d31f961404036ca213a7",
+      "train_mixed.py@mBERT-MonTree-90pct-Test-A": "1072d04e43eff68481086b3b68b46e668d6cc08fec9d5b4499ed4b19513f7ecf"
+    }
+  },
+  "steps_completed": 10865,
+  "rows_seen": 695130,
+  "rows_seen_per_epoch": [
+    139026,
+    139026,
+    139026,
+    139026,
+    139026
+  ],
+  "resumed_at_step": 0,
+  "last_step": {
+    "rows": 18,
+    "learning_rate": 2.0000000000000002e-07,
+    "max_head_change": 1.5459954738616943e-07
+  },
+  "all_exported_weights_verified": true,
+  "capacity_check": {
+    "tokens": 2000,
+    "left_content_tokens": 998,
+    "right_content_tokens": 998,
+    "special_tokens": 4,
+    "forward_finite": true
+  },
+  "max_parameter_change": {
+    "classifier.out_proj.weight": 0.0033378377556800842,
+    "roberta.encoder.layer.0.attention.self.query.weight": 0.006381288170814514
+  },
+  "execution_seconds_since_resume": 593.470145690997
+}

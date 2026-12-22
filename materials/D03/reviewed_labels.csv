@@ -1,0 +1,13 @@
+review_id,original_id,source_id,decision,label,pair_sha256,added_negative
+A,montree:4854,Literary-0498,өөр,0,7bc1dec7986c07154ee99a34effc80668ed95ad77ca5f2cc9d369a8f4fd939ca,1
+B,montree:5491,Literary-1717,ижил,1,f7f8ac1ecebb584ab64c87d7d125abcc11e7d4d0fdcede13ce609b181037a186,0
+C,montree:5469,Literary-1650,эсрэг,0,c6cae3bbfcbbd2281482ed109a01ed3bd7b19b05d813637911031409bf8bca64,1
+D,montree:5472,Literary-1656,өөр,0,486a42013607d1951cfedbd4b266f2639979658300f5014cbe5563c12e852c16,1
+E,montree:5487,Literary-1704,ижил,1,2c2e0b134019fadb0ab781aedb8bbe30d45b9235ed8a7e6e7505dc504724859c,0
+F,montree:5266,Literary-1319,эсрэг,0,3f29df1eff2641d3a59befeb2c8092a437d62438c3a9e6e9c38d11753c85798e,1
+G,montree:6371,Scientific-1197,өөр,0,1ae484f49ed316a51d8c08d3ecafba26eadcc81054fe9115e02e50b05a0412df,1
+H,montree:5324,Literary-1389,ижил,1,6872e0af85c7a52c9a0fdd1be33dd1eee06253f17878005babebf26b8d1e2be1,0
+I,montree:6722,Scientific-2619,өөр,0,e8fa9517637b1a767025d3978cb23fced2e12616c388f970848e71e2c2ba8248,1
+J,montree:5487,Literary-1704,өөр,0,a78d5f144adb28caee3448ed9da51b4ee0914007b66ae88df1e4f5d5db180a51,1
+K,montree:5186,Literary-1150,ижил,1,93e88d707b648c3114e406c538044bc537ad58e40c6930b3c6eb521afc04954a,0
+L,montree:4878,Literary-0547,эсрэг,0,676c889855f35c081166039313b2a9ddd027b7eaa56b48bf98ecd77bd416c663,1

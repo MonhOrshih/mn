@@ -1,0 +1,76 @@
+{
+  "id": "tugstugi/bert-base-mongolian-cased",
+  "sha": "f07c2d5cb25c1fc6baac69a875e8e1bbd040872a",
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "d699711d884c16db686245dffb53739ddf85119c",
+      "size": 736
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "efb5df1c78ea6988065d93d23fea645ba75055bd",
+      "size": 2646
+    },
+    {
+      "rfilename": "added_tokens.json",
+      "blobId": "f6c59f6a1aba89d019057277c3c99aeaeef55d28",
+      "size": 16
+    },
+    {
+      "rfilename": "config.json",
+      "blobId": "a6a0d925a0cdf8de878cdce09497dced1c2979f9",
+      "size": 508
+    },
+    {
+      "rfilename": "flax_model.msgpack",
+      "blobId": "57d40aa4a6ecb88e7d29910d5454a6df41c1b614",
+      "size": 442610787,
+      "lfs": {
+        "sha256": "d93ded719de30fefcabe3f2c9474645c5776ba5dcf0a06d0a58193b2ee4733d5",
+        "size": 442610787,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "pytorch_model.bin",
+      "blobId": "17b41fc4107989e6cf0c05b7b88243e1ef6a0bf1",
+      "size": 445016569,
+      "lfs": {
+        "sha256": "986fdb83c734398c3ef14516879f6cbffa6571319cd50b48d6aab78c2f174b36",
+        "size": 445016569,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "special_tokens_map.json",
+      "blobId": "23ec459385140a069427bd0f2479c23b3246f55b",
+      "size": 156
+    },
+    {
+      "rfilename": "spiece.model",
+      "blobId": "237df87f3a78c6917b9840c72d51ed93ebe3a508",
+      "size": 1000174,
+      "lfs": {
+        "sha256": "7316d915a97e6f879ab59e7bd8a2e27abe098ca96c4eee7a55fbb3196222b224",
+        "size": 1000174,
+        "pointerSize": 132
+      }
+    },
+    {
+      "rfilename": "tf_model.h5",
+      "blobId": "fd24e9a81a37b3923721abd214e2ce437f8fdbd4",
+      "size": 545136208,
+      "lfs": {
+        "sha256": "30f0f144ce7a8ca6d888f0a81a63fdced5dc2bc3e6cfaada0e5b826d84746044",
+        "size": 545136208,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "tokenizer_config.json",
+      "blobId": "6e99c3c385b7362068464ea7c6ca06d2244ede41",
+      "size": 46
+    }
+  ]
+}

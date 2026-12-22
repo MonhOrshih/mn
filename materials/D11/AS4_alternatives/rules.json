@@ -1,0 +1,16 @@
+{
+  "input_sha256": "573a9dcbe2f147142ce0558a314905ecb6cdeb6a0e2f2d64a000c3c988016e45",
+  "threshold_from_paws_dev": -0.37109375,
+  "zero_margin_decision": 0,
+  "ensemble": "Equal mean of the two original 5-epoch logit vectors, then argmax",
+  "ties": {
+    "all_test": 2,
+    "PAWS_dev": 1,
+    "paws": 1,
+    "mn60k": 1,
+    "montree": 0,
+    "unseen_subset": 1
+  },
+  "unique_ordered_test_pair_hashes": 18951,
+  "note": "Exploratory. All test groups are drawn from the same 19,000 benchmark rows."
+}

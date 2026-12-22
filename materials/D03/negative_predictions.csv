@@ -1,0 +1,9 @@
+review_id,label,baseline_prediction,targeted_prediction
+A,0,0,0
+C,0,0,0
+D,0,1,0
+F,0,0,0
+G,0,0,0
+I,0,0,0
+J,0,1,0
+L,0,0,0

@@ -1,0 +1,80 @@
+{
+  "all": {
+    "n": 48,
+    "agreements": 43,
+    "disagreements": 5,
+    "agreement_fraction": 0.8958333333333334,
+    "reviewer_a_counts": {
+      "0": 26,
+      "1": 22
+    },
+    "reviewer_b_counts": {
+      "0": 25,
+      "1": 23
+    },
+    "cohen_kappa": 0.7909407665505227,
+    "kappa_expected_agreement": 0.5017361111111112,
+    "contingency_rows_A_cols_B_order_0_1": [
+      [
+        23,
+        3
+      ],
+      [
+        2,
+        20
+      ]
+    ]
+  },
+  "calibration": {
+    "n": 16,
+    "agreements": 15,
+    "disagreements": 1,
+    "agreement_fraction": 0.9375,
+    "reviewer_a_counts": {
+      "0": 9,
+      "1": 7
+    },
+    "reviewer_b_counts": {
+      "0": 8,
+      "1": 8
+    },
+    "cohen_kappa": 0.875,
+    "kappa_expected_agreement": 0.5,
+    "contingency_rows_A_cols_B_order_0_1": [
+      [
+        8,
+        1
+      ],
+      [
+        0,
+        7
+      ]
+    ]
+  },
+  "test": {
+    "n": 32,
+    "agreements": 28,
+    "disagreements": 4,
+    "agreement_fraction": 0.875,
+    "reviewer_a_counts": {
+      "0": 17,
+      "1": 15
+    },
+    "reviewer_b_counts": {
+      "0": 17,
+      "1": 15
+    },
+    "cohen_kappa": 0.7490196078431373,
+    "kappa_expected_agreement": 0.501953125,
+    "contingency_rows_A_cols_B_order_0_1": [
+      [
+        15,
+        2
+      ],
+      [
+        2,
+        13
+      ]
+    ]
+  }
+}

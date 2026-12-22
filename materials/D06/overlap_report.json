@@ -1,0 +1,177 @@
+{
+  "status": "passed",
+  "candidates_sha256": "8328b611999f49c2f23975222d88bda103118be612fcbfa69f49f84ea733a6c0",
+  "checked_against": [
+    {
+      "sha256": "b34e7d0f5dd527cfee39291720209b11f746c192281b2214af0899c0a067dea5",
+      "rows": 39943,
+      "usable_pair_rows": 39943,
+      "skipped_rows": 0,
+      "matches": {
+        "raw_unordered_pair": [],
+        "nfkc_casefold_whitespace_pair": [],
+        "word_normalized_unordered_pair": []
+      },
+      "word_normalized_sentence_matches": [],
+      "reference": "reference_01"
+    },
+    {
+      "sha256": "f6fe7ea1cffd3c081b078af4cbbb7ecd216e9f851ffcedbae7749fd5c16295e2",
+      "rows": 5851,
+      "usable_pair_rows": 5851,
+      "skipped_rows": 0,
+      "matches": {
+        "raw_unordered_pair": [],
+        "nfkc_casefold_whitespace_pair": [],
+        "word_normalized_unordered_pair": []
+      },
+      "word_normalized_sentence_matches": [],
+      "reference": "reference_02"
+    },
+    {
+      "sha256": "73822d673df1d9fd9f6d034f61f626221706c181a23da66bd789235998664fe8",
+      "rows": 54000,
+      "usable_pair_rows": 54000,
+      "skipped_rows": 0,
+      "matches": {
+        "raw_unordered_pair": [],
+        "nfkc_casefold_whitespace_pair": [],
+        "word_normalized_unordered_pair": []
+      },
+      "word_normalized_sentence_matches": [],
+      "reference": "reference_03"
+    },
+    {
+      "sha256": "fc7f0c21866eb3e358d6bfaa48ca7d33e4a139071b90b9b79378a7399d16906d",
+      "rows": 8000,
+      "usable_pair_rows": 8000,
+      "skipped_rows": 0,
+      "matches": {
+        "raw_unordered_pair": [],
+        "nfkc_casefold_whitespace_pair": [],
+        "word_normalized_unordered_pair": []
+      },
+      "word_normalized_sentence_matches": [],
+      "reference": "reference_04"
+    },
+    {
+      "sha256": "4e055b919cf222401949b487217cb39be73c3f5b618d3d799d8f654b638b9052",
+      "rows": 900,
+      "usable_pair_rows": 900,
+      "skipped_rows": 0,
+      "matches": {
+        "raw_unordered_pair": [],
+        "nfkc_casefold_whitespace_pair": [],
+        "word_normalized_unordered_pair": []
+      },
+      "word_normalized_sentence_matches": [],
+      "reference": "reference_05"
+    },
+    {
+      "sha256": "e526512d6b4085f677d2920f9d14fb0c7d0130aa006156479a0396f0d9faaac9",
+      "rows": 6000,
+      "usable_pair_rows": 6000,
+      "skipped_rows": 0,
+      "matches": {
+        "raw_unordered_pair": [],
+        "nfkc_casefold_whitespace_pair": [],
+        "word_normalized_unordered_pair": []
+      },
+      "word_normalized_sentence_matches": [],
+      "reference": "reference_06"
+    },
+    {
+      "sha256": "1e32fd1c674bfd6cde6a23c5c35572548002ccb2076cfc0df482ab93cced5728",
+      "rows": 120,
+      "usable_pair_rows": 120,
+      "skipped_rows": 0,
+      "matches": {
+        "raw_unordered_pair": [],
+        "nfkc_casefold_whitespace_pair": [],
+        "word_normalized_unordered_pair": []
+      },
+      "word_normalized_sentence_matches": [],
+      "reference": "reference_07"
+    },
+    {
+      "sha256": "d76b4c2435617238191a10199526fcdf71fd803912408331818df326ca51cfa0",
+      "rows": 2112,
+      "usable_pair_rows": 2112,
+      "skipped_rows": 0,
+      "matches": {
+        "raw_unordered_pair": [],
+        "nfkc_casefold_whitespace_pair": [],
+        "word_normalized_unordered_pair": []
+      },
+      "word_normalized_sentence_matches": [],
+      "reference": "reference_08"
+    },
+    {
+      "sha256": "b2f3899e29a9e75481b8bcbf7137ca205e85aad1fc881d98a27405a8557955d9",
+      "rows": 4224,
+      "usable_pair_rows": 4224,
+      "skipped_rows": 0,
+      "matches": {
+        "raw_unordered_pair": [],
+        "nfkc_casefold_whitespace_pair": [],
+        "word_normalized_unordered_pair": []
+      },
+      "word_normalized_sentence_matches": [],
+      "reference": "reference_09"
+    },
+    {
+      "sha256": "e555ee49af6f841f50cf8d025969885a0db60e830ca53aeb5e27517ec58f784d",
+      "rows": 908,
+      "usable_pair_rows": 908,
+      "skipped_rows": 0,
+      "matches": {
+        "raw_unordered_pair": [],
+        "nfkc_casefold_whitespace_pair": [],
+        "word_normalized_unordered_pair": []
+      },
+      "word_normalized_sentence_matches": [],
+      "reference": "reference_10"
+    },
+    {
+      "sha256": "b0ad2f0538112cc7e03fd311db6be570d7fe05083d0db2d73558393880ca1bf1",
+      "rows": 239943,
+      "usable_pair_rows": 239943,
+      "skipped_rows": 0,
+      "matches": {
+        "raw_unordered_pair": [],
+        "nfkc_casefold_whitespace_pair": [],
+        "word_normalized_unordered_pair": []
+      },
+      "word_normalized_sentence_matches": [],
+      "reference": "reference_11"
+    },
+    {
+      "sha256": "1e40427bbb13578cb44462824e0c3a6016ba4db95b942629608fed1d6a3ad072",
+      "rows": 239931,
+      "usable_pair_rows": 239931,
+      "skipped_rows": 0,
+      "matches": {
+        "raw_unordered_pair": [],
+        "nfkc_casefold_whitespace_pair": [],
+        "word_normalized_unordered_pair": []
+      },
+      "word_normalized_sentence_matches": [],
+      "reference": "reference_12"
+    }
+  ],
+  "missing_optional_files": [],
+  "normalized_pair_overlap": 0,
+  "raw_pair_overlap": 0,
+  "nfkc_casefold_whitespace_pair_overlap": 0,
+  "word_normalized_sentence_overlap": 0,
+  "candidate_group_split_overlap": 0,
+  "candidate_sentence_split_overlap": 0,
+  "normalization": "Unicode NFKC + casefold; word-normalized form joins Unicode \\w+ tokens, ignoring punctuation and whitespace. Pair comparison ignores sentence order.",
+  "limits": [
+    "Counts are file-row matches; historical corpora overlap one another and totals are not unique examples.",
+    "No raw/normalized exact match does not exclude semantic overlap or paraphrases of an already-seen event.",
+    "The contents of model pretraining corpora are unavailable; pretraining contamination is not ruled out.",
+    "Historical source IDs and article URLs are incomplete; source-event independence is not fully verified.",
+    "This is a small AI-assisted, source-grounded constructed pilot, not an independently human-validated natural corpus."
+  ]
+}

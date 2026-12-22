@@ -1,0 +1,66 @@
+{
+  "paws/train": {
+    "file": "data/paws/train.jsonl.gz",
+    "text_included": true,
+    "rows": 39943,
+    "negative": 21788,
+    "positive": 18155,
+    "file_sha256": "45c95312b41817d18b6a47a1737add059c4ea0d87f448b9597185c03a7afd818"
+  },
+  "paws/validation": {
+    "file": "data/paws/validation.jsonl.gz",
+    "text_included": true,
+    "rows": 7149,
+    "negative": 3867,
+    "positive": 3282,
+    "file_sha256": "c49371d4901ffc31bbdce0eff567e56e63e51dbdc949d943dbf929f4cc13cafe"
+  },
+  "paws/test": {
+    "file": "data/paws/test.jsonl.gz",
+    "text_included": true,
+    "rows": 8000,
+    "negative": 4464,
+    "positive": 3536,
+    "file_sha256": "b1b00c463b9fdcc74b43cf18eed35f39a4ae5150db7a4349e514ae99536ebb2b"
+  },
+  "mn60k/train": {
+    "file": "data/mn60k/train.jsonl.gz",
+    "text_included": true,
+    "rows": 54000,
+    "negative": 27000,
+    "positive": 27000,
+    "file_sha256": "d3522d1ea28b22e143557e639f4166db06356609d4a63f49ad7668dfbacc3fab"
+  },
+  "mn60k/test": {
+    "file": "data/mn60k/test.jsonl.gz",
+    "text_included": true,
+    "rows": 6000,
+    "negative": 3000,
+    "positive": 3000,
+    "file_sha256": "ab1f1ce11b451167db5a7451fa9ff7a385a32b371c044ae2622e5352c71c61e9"
+  },
+  "montree/train": {
+    "file": "data/montree/train.csv",
+    "text_included": false,
+    "rows": 45083,
+    "negative": 674,
+    "positive": 44409,
+    "file_sha256": "522bb8aa38e7cfb63f00e1128d37bf3b860c14757c2e63a5dcb56ceaf661eb14"
+  },
+  "montree/test": {
+    "file": "data/montree/test.csv",
+    "text_included": false,
+    "rows": 4917,
+    "negative": 71,
+    "positive": 4846,
+    "file_sha256": "6b99d48b42d0a9a6e96bf2cf297070bc5bd001db2c439bdbb8ad96169101db88"
+  },
+  "montree_positive/test": {
+    "file": "data/montree_positive/test.csv",
+    "text_included": false,
+    "rows": 4917,
+    "negative": 0,
+    "positive": 4917,
+    "file_sha256": "dff84f40f99184baa9ddf6a7d6d5657e67c0fa831d1b76ecc28ccf426bae3a30"
+  }
+}

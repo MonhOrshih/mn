@@ -1,0 +1,247 @@
+{
+  "bert_model": {
+    "file": "modeling_bert.py",
+    "lines": {
+      "class BertEmbeddings": [
+        53
+      ],
+      "class BertSelfAttention": [
+        139
+      ],
+      "class BertSelfOutput": [
+        282
+      ],
+      "class BertIntermediate": [
+        325
+      ],
+      "class BertOutput": [
+        340
+      ],
+      "class BertLayer": [
+        354
+      ],
+      "class BertPooler": [
+        451
+      ],
+      "class BertForSequenceClassification": [
+        1065
+      ]
+    }
+  },
+  "xlmr_model": {
+    "file": "modeling_xlm_roberta.py",
+    "lines": {
+      "class XLMRobertaEmbeddings": [
+        56
+      ],
+      "class XLMRobertaSelfAttention": [
+        186
+      ],
+      "class XLMRobertaSelfOutput": [
+        329
+      ],
+      "class XLMRobertaIntermediate": [
+        372
+      ],
+      "class XLMRobertaOutput": [
+        387
+      ],
+      "class XLMRobertaClassificationHead": [
+        882
+      ]
+    }
+  },
+  "eg2_model": {
+    "file": "modeling_embedding_gemma2.py",
+    "lines": {
+      "class EmbeddingGemma2RMSNorm": [
+        49
+      ],
+      "class EmbeddingGemma2RotaryEmbedding": [
+        70
+      ],
+      "class EmbeddingGemma2TextScaledWordEmbedding": [
+        142
+      ],
+      "class EmbeddingGemma2MLP": [
+        156
+      ],
+      "class EmbeddingGemma2TextPLE(": [
+        172
+      ],
+      "class EmbeddingGemma2TextPLEBlock": [
+        203
+      ],
+      "def apply_rotary_pos_emb": [
+        238
+      ],
+      "def eager_attention_forward": [
+        275
+      ],
+      "class EmbeddingGemma2Attention": [
+        310
+      ],
+      "self.scaling = 1.0": [
+        329
+      ],
+      "class EmbeddingGemma2EncoderLayer": [
+        392
+      ],
+      "self.layer_scalar =": [
+        406
+      ],
+      "hidden_states *= self.layer_scalar": [
+        437
+      ],
+      "class EmbeddingGemma2TextModel": [
+        477
+      ],
+      "per_layer_inputs = self.ple": [
+        527
+      ],
+      "hidden_states = self.norm": [
+        559
+      ],
+      "hidden_states = self.embedding_projection": [
+        560
+      ]
+    }
+  },
+  "mask": {
+    "file": "masking_utils.py",
+    "lines": {
+      "def sliding_window_bidirectional_overlay": [
+        137
+      ],
+      "return abs(q_idx - kv_idx) <= sliding_window": [
+        145
+      ]
+    }
+  },
+  "sdpa": {
+    "file": "sdpa_attention.py",
+    "lines": {
+      "def sdpa_attention_forward": [
+        80
+      ],
+      "scale=scaling": [
+        180
+      ]
+    }
+  },
+  "pooling": {
+    "file": "pooling.py",
+    "lines": {
+      "elif mode in (\"mean\"": [
+        207,
+        314
+      ],
+      "mean_sum =": [
+        210,
+        316,
+        317
+      ],
+      "mean_mask = torch.clamp": [
+        217
+      ],
+      "mean_embedding =": [
+        220,
+        222
+      ]
+    }
+  },
+  "normalization": {
+    "file": "normalize.py",
+    "lines": {
+      "def forward": [
+        39
+      ],
+      "F.normalize": [
+        42
+      ]
+    }
+  },
+  "freeze_pos": {
+    "file": "train_joint.py",
+    "lines": {
+      "def extend": [
+        41
+      ],
+      "model.get_input_embeddings().requires_grad_(False)": [
+        64
+      ]
+    }
+  },
+  "train": {
+    "file": "train.py",
+    "lines": {
+      "weights_cpu[present]": [
+        115
+      ],
+      "params = {name:": [
+        157
+      ],
+      "params.update": [
+        160
+      ],
+      "torch.optim.AdamW": [
+        170
+      ],
+      "denom =": [
+        187
+      ],
+      "ratio =": [
+        188
+      ],
+      "optimizer.step()": [
+        218
+      ]
+    }
+  },
+  "bert_xlmr_update": {
+    "file": "train_mixed.py",
+    "lines": {
+      "def update": [
+        47
+      ],
+      "cross_entropy(logits": [
+        54
+      ],
+      "loss.backward": [
+        55
+      ],
+      "clip_grad_norm_": [
+        57
+      ]
+    }
+  },
+  "eg2_train": {
+    "file": "train_joint.py",
+    "lines": {
+      "def open_base": [
+        52
+      ],
+      "requires_grad_(False)": [
+        67
+      ],
+      "def features": [
+        88
+      ],
+      "def logits_for": [
+        103
+      ],
+      "def update": [
+        161
+      ],
+      "cross_entropy(logits": [
+        168
+      ],
+      "loss.backward": [
+        169
+      ],
+      "clip_grad_norm_": [
+        171
+      ]
+    }
+  }
+}

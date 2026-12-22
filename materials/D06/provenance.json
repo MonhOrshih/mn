@@ -1,0 +1,88 @@
+{
+  "created_on": "2026-12-01",
+  "seed": 20261201,
+  "candidates_sha256": "8328b611999f49c2f23975222d88bda103118be612fcbfa69f49f84ea733a6c0",
+  "candidate_pairs": 48,
+  "calibration_groups": [
+    "news03",
+    "news04",
+    "news11",
+    "news12"
+  ],
+  "calibration_pairs": 16,
+  "test_groups": [
+    "news01",
+    "news02",
+    "news05",
+    "news06",
+    "news07",
+    "news08",
+    "news09",
+    "news10"
+  ],
+  "test_pairs": 32,
+  "construction": "AI-assisted paraphrases and controlled information changes grounded in retrieved Mongolian news facts. Pairs are composed for this pilot, not verbatim naturally occurring pairs.",
+  "order": "Same deterministic shuffled order in both blinded forms; opaque random IDs; no intended labels encoded.",
+  "sources": [
+    {
+      "group_id": "news01",
+      "source_url": "https://montsame.mn/mn/article/LTecfn5aOsnQXh_S6T0QW",
+      "pairs": 4
+    },
+    {
+      "group_id": "news02",
+      "source_url": "https://montsame.mn/mn/article/mpost-415212",
+      "pairs": 4
+    },
+    {
+      "group_id": "news03",
+      "source_url": "https://montsame.mn/mn/article/WS0x0FXInh0T5Cdx29lv2",
+      "pairs": 4
+    },
+    {
+      "group_id": "news04",
+      "source_url": "https://montsame.mn/mn/article/tqc16MOEqfnq99DQaVBKz",
+      "pairs": 4
+    },
+    {
+      "group_id": "news05",
+      "source_url": "https://montsame.mn/mn/article/ukeYYuP3cQFH99L7cUKhx",
+      "pairs": 4
+    },
+    {
+      "group_id": "news06",
+      "source_url": "https://montsame.mn/mn/article/LV95xg4JFION6K0jUDeVh",
+      "pairs": 4
+    },
+    {
+      "group_id": "news07",
+      "source_url": "https://montsame.mn/mn/article/mpost-414241",
+      "pairs": 4
+    },
+    {
+      "group_id": "news08",
+      "source_url": "https://montsame.mn/mn/article/mpost-414418",
+      "pairs": 4
+    },
+    {
+      "group_id": "news09",
+      "source_url": "https://montsame.mn/mn/article/aIHH-kx3SIPAqsJKS7Bnw",
+      "pairs": 4
+    },
+    {
+      "group_id": "news10",
+      "source_url": "https://montsame.mn/mn/article/tuv-namryn-mod-tarikh-ayanaar-3260-mod-but-suug-tarjee",
+      "pairs": 4
+    },
+    {
+      "group_id": "news11",
+      "source_url": "https://www.gov.mn/news/n/4990",
+      "pairs": 4
+    },
+    {
+      "group_id": "news12",
+      "source_url": "https://www.gov.mn/news/n/4ce1",
+      "pairs": 4
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "normalization": "Unicode NFKC, casefold, word characters, single spaces",
+  "train_test": {
+    "paws_train_vs_paws": {
+      "shared_row_ids": 0,
+      "shared_group_ids": 0,
+      "same_left_sentence_count": 0,
+      "shared_sentences": 0,
+      "shared_unordered_pairs": 0,
+      "right_rows_with_shared_endpoint": 0,
+      "right_rows_with_shared_unordered_pair": 0
+    },
+    "paws_train_vs_montree": {
+      "shared_row_ids": 0,
+      "shared_group_ids": 0,
+      "same_left_sentence_count": 0,
+      "shared_sentences": 0,
+      "shared_unordered_pairs": 0,
+      "right_rows_with_shared_endpoint": 0,
+      "right_rows_with_shared_unordered_pair": 0
+    },
+    "paws_train_vs_mn60k": {
+      "shared_row_ids": 0,
+      "shared_group_ids": 0,
+      "same_left_sentence_count": 0,
+      "shared_sentences": 0,
+      "shared_unordered_pairs": 0,
+      "right_rows_with_shared_endpoint": 0,
+      "right_rows_with_shared_unordered_pair": 0
+    },
+    "paws_train_vs_paws_dev": {
+      "shared_row_ids": 0,
+      "shared_group_ids": 0,
+      "same_left_sentence_count": 0,
+      "shared_sentences": 0,
+      "shared_unordered_pairs": 0,
+      "right_rows_with_shared_endpoint": 0,
+      "right_rows_with_shared_unordered_pair": 0
+    },
+    "montree_train_vs_paws": {
+      "shared_row_ids": 0,
+      "shared_group_ids": 0,
+      "same_left_sentence_count": 0,
+      "shared_sentences": 0,
+      "shared_unordered_pairs": 0,
+      "right_rows_with_shared_endpoint": 0,
+      "right_rows_with_shared_unordered_pair": 0
+    },
+    "montree_train_vs_montree": {
+      "shared_row_ids": 0,
+      "shared_group_ids": 0,
+      "same_left_sentence_count": 0,
+      "shared_sentences": 0,
+      "shared_unordered_pairs": 0,
+      "right_rows_with_shared_endpoint": 0,
+      "right_rows_with_shared_unordered_pair": 0
+    },
+    "montree_train_vs_mn60k": {
+      "shared_row_ids": 0,
+      "shared_group_ids": 0,
+      "same_left_sentence_count": 0,
+      "shared_sentences": 0,
+      "shared_unordered_pairs": 0,
+      "right_rows_with_shared_endpoint": 0,
+      "right_rows_with_shared_unordered_pair": 0
+    },
+    "montree_train_vs_paws_dev": {
+      "shared_row_ids": 0,
+      "shared_group_ids": 0,
+      "same_left_sentence_count": 0,
+      "shared_sentences": 0,
+      "shared_unordered_pairs": 0,
+      "right_rows_with_shared_endpoint": 0,
+      "right_rows_with_shared_unordered_pair": 0
+    },
+    "mn60k_train_vs_paws": {
+      "shared_row_ids": 0,
+      "shared_group_ids": 0,
+      "same_left_sentence_count": 0,
+      "shared_sentences": 0,
+      "shared_unordered_pairs": 0,
+      "right_rows_with_shared_endpoint": 0,
+      "right_rows_with_shared_unordered_pair": 0
+    },
+    "mn60k_train_vs_montree": {
+      "shared_row_ids": 0,
+      "shared_group_ids": 0,
+      "same_left_sentence_count": 0,
+      "shared_sentences": 0,
+      "shared_unordered_pairs": 0,
+      "right_rows_with_shared_endpoint": 0,
+      "right_rows_with_shared_unordered_pair": 0
+    },
+    "mn60k_train_vs_mn60k": {
+      "shared_row_ids": 0,
+      "shared_group_ids": 0,
+      "same_left_sentence_count": 0,
+      "shared_sentences": 0,
+      "shared_unordered_pairs": 0,
+      "right_rows_with_shared_endpoint": 0,
+      "right_rows_with_shared_unordered_pair": 0
+    },
+    "mn60k_train_vs_paws_dev": {
+      "shared_row_ids": 0,
+      "shared_group_ids": 0,
+      "same_left_sentence_count": 0,
+      "shared_sentences": 0,
+      "shared_unordered_pairs": 0,
+      "right_rows_with_shared_endpoint": 0,
+      "right_rows_with_shared_unordered_pair": 0
+    },
+    "all_train_vs_paws": {
+      "shared_row_ids": 0,
+      "shared_group_ids": 0,
+      "same_left_sentence_count": 0,
+      "shared_sentences": 0,
+      "shared_unordered_pairs": 0,
+      "right_rows_with_shared_endpoint": 0,
+      "right_rows_with_shared_unordered_pair": 0
+    },
+    "all_train_vs_montree": {
+      "shared_row_ids": 0,
+      "shared_group_ids": 0,
+      "same_left_sentence_count": 0,
+      "shared_sentences": 0,
+      "shared_unordered_pairs": 0,
+      "right_rows_with_shared_endpoint": 0,
+      "right_rows_with_shared_unordered_pair": 0
+    },
+    "all_train_vs_mn60k": {
+      "shared_row_ids": 0,
+      "shared_group_ids": 0,
+      "same_left_sentence_count": 0,
+      "shared_sentences": 0,
+      "shared_unordered_pairs": 0,
+      "right_rows_with_shared_endpoint": 0,
+      "right_rows_with_shared_unordered_pair": 0
+    },
+    "all_train_vs_paws_dev": {
+      "shared_row_ids": 0,
+      "shared_group_ids": 0,
+      "same_left_sentence_count": 0,
+      "shared_sentences": 0,
+      "shared_unordered_pairs": 0,
+      "right_rows_with_shared_endpoint": 0,
+      "right_rows_with_shared_unordered_pair": 0
+    }
+  },
+  "within_evaluation": {
+    "paws_dev_vs_paws": {
+      "shared_row_ids": 0,
+      "shared_group_ids": 0,
+      "same_left_sentence_count": 0,
+      "shared_sentences": 0,
+      "shared_unordered_pairs": 0,
+      "right_rows_with_shared_endpoint": 0,
+      "right_rows_with_shared_unordered_pair": 0
+    },
+    "mn60k_vs_montree": {
+      "shared_row_ids": 0,
+      "shared_group_ids": 588,
+      "same_left_sentence_count": 2260,
+      "shared_sentences": 2579,
+      "shared_unordered_pairs": 7,
+      "right_rows_with_shared_endpoint": 4358,
+      "right_rows_with_shared_unordered_pair": 7
+    },
+    "paws_vs_mn60k": {
+      "shared_row_ids": 0,
+      "shared_group_ids": 0,
+      "same_left_sentence_count": 0,
+      "shared_sentences": 0,
+      "shared_unordered_pairs": 0,
+      "right_rows_with_shared_endpoint": 0,
+      "right_rows_with_shared_unordered_pair": 0
+    },
+    "paws_vs_montree": {
+      "shared_row_ids": 0,
+      "shared_group_ids": 0,
+      "same_left_sentence_count": 0,
+      "shared_sentences": 0,
+      "shared_unordered_pairs": 0,
+      "right_rows_with_shared_endpoint": 0,
+      "right_rows_with_shared_unordered_pair": 0
+    }
+  },
+  "mt_transition_counts": {
+    "kept_in_test": 493,
+    "test_to_train": 4507,
+    "train_to_test": 4424,
+    "kept_in_train": 40576
+  },
+  "mt_split_fraction": 0.09834,
+  "within_test_by_corpus": {
+    "paws": {
+      "rows": 8000,
+      "distinct_unordered_pairs": 7913,
+      "extra_occurrences": 87,
+      "normalized_pairs_with_multiple_labels": 2
+    },
+    "montree": {
+      "rows": 4917,
+      "distinct_unordered_pairs": 4917,
+      "extra_occurrences": 0,
+      "normalized_pairs_with_multiple_labels": 0
+    },
+    "mn60k": {
+      "rows": 6000,
+      "distinct_unordered_pairs": 6000,
+      "extra_occurrences": 0,
+      "normalized_pairs_with_multiple_labels": 0
+    }
+  },
+  "within_test_all": {
+    "rows": 18917,
+    "distinct_unordered_pairs": 18823,
+    "extra_occurrences": 94,
+    "normalized_pairs_with_multiple_labels": 2
+  }
+}

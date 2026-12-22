@@ -3,3 +3,4 @@
 *.xlsx binary
 *.csv -text
 *.bat text eol=crlf
+materials/** -text

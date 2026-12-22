@@ -1,0 +1,1098 @@
+{
+  "mbert": {
+    "selection": "paws_mn60k",
+    "config": {
+      "add_cross_attention": false,
+      "architectures": [
+        "BertForSequenceClassification"
+      ],
+      "attention_probs_dropout_prob": 0.1,
+      "bos_token_id": null,
+      "classifier_dropout": null,
+      "directionality": "bidi",
+      "dtype": "float32",
+      "eos_token_id": null,
+      "hidden_act": "gelu",
+      "hidden_dropout_prob": 0.1,
+      "hidden_size": 768,
+      "id2label": {
+        "0": "not_paraphrase",
+        "1": "paraphrase"
+      },
+      "initializer_range": 0.02,
+      "intermediate_size": 3072,
+      "is_decoder": false,
+      "label2id": {
+        "not_paraphrase": 0,
+        "paraphrase": 1
+      },
+      "layer_norm_eps": 1e-12,
+      "max_position_embeddings": 2000,
+      "model_type": "bert",
+      "num_attention_heads": 12,
+      "num_hidden_layers": 12,
+      "pad_token_id": 0,
+      "pooler_fc_size": 768,
+      "pooler_num_attention_heads": 12,
+      "pooler_num_fc_layers": 3,
+      "pooler_size_per_head": 128,
+      "pooler_type": "first_token_transform",
+      "position_extension": {
+        "input_max_length": 2000,
+        "method": "repeat pretrained usable absolute positions, then fine-tune",
+        "original_usable": 512,
+        "reserved_rows": 0
+      },
+      "tie_word_embeddings": true,
+      "transformers_version": "5.22.1",
+      "type_vocab_size": 2,
+      "use_cache": false,
+      "vocab_size": 119547
+    },
+    "tokenizer_config": {
+      "cls_token": "[CLS]",
+      "do_lower_case": false,
+      "model_max_length": 2000,
+      "pad_token": "[PAD]",
+      "sep_token": "[SEP]",
+      "tokenizer_class": "BertTokenizer"
+    },
+    "tokenizer_model_type": "WordPiece",
+    "tokenizer_vocab_count": 119547,
+    "pre_tokenizer": {
+      "type": "BertPreTokenizer"
+    },
+    "post_processor": {
+      "type": "TemplateProcessing",
+      "single": [
+        {
+          "SpecialToken": {
+            "id": "[CLS]",
+            "type_id": 0
+          }
+        },
+        {
+          "Sequence": {
+            "id": "A",
+            "type_id": 0
+          }
+        },
+        {
+          "SpecialToken": {
+            "id": "[SEP]",
+            "type_id": 0
+          }
+        }
+      ],
+      "pair": [
+        {
+          "SpecialToken": {
+            "id": "[CLS]",
+            "type_id": 0
+          }
+        },
+        {
+          "Sequence": {
+            "id": "A",
+            "type_id": 0
+          }
+        },
+        {
+          "SpecialToken": {
+            "id": "[SEP]",
+            "type_id": 0
+          }
+        },
+        {
+          "Sequence": {
+            "id": "B",
+            "type_id": 1
+          }
+        },
+        {
+          "SpecialToken": {
+            "id": "[SEP]",
+            "type_id": 1
+          }
+        }
+      ],
+      "special_tokens": {
+        "[CLS]": {
+          "id": "[CLS]",
+          "ids": [
+            101
+          ],
+          "tokens": [
+            "[CLS]"
+          ]
+        },
+        "[SEP]": {
+          "id": "[SEP]",
+          "ids": [
+            102
+          ],
+          "tokens": [
+            "[SEP]"
+          ]
+        }
+      }
+    },
+    "training": {
+      "signature": {
+        "model": "mbert",
+        "dataset": "paws_mn60k",
+        "classes": [
+          "not_paraphrase",
+          "paraphrase"
+        ],
+        "train_rows": 93943,
+        "labels_0_1": [
+          48788,
+          45155
+        ],
+        "source_counts": {
+          "paws": 39943,
+          "mn60k": 54000
+        },
+        "train_data_sha256": "98a4b480c9a3274bb2ae30881413230fd16090b721bd08ba1c698bf337e7467b",
+        "base_sha256": "876f584f15ebf14887dec17539c114bb99a032e96b9e72507a51c41e205337fc",
+        "tokenizer_sha256": "f4a4d5bf7301717e261fafbe26e1eb967f6ba4cb3ae0ab7a29f4642ec229f386",
+        "train_token_receipt_sha256": "6dfae7d78b743f029efb99a9a51093346a435fc470cb7cd1f04b42fe98ba6afc",
+        "permutation_sha256": "714943402ec70fc45d527b9aebec6caeb56c1aa8db89e344d5fdf1439320a9a8",
+        "capacity": 2000,
+        "seed": 42,
+        "epochs": 1,
+        "effective_batch": 64,
+        "optimization_steps": 1468,
+        "learning_rate": 2e-05,
+        "loss": "class-weighted CE on present classes",
+        "schedule": {
+          "type": "linear warmup, cosine to positive floor, zero after final update",
+          "minimum_applied_rate_ratio": 0.01,
+          "warmup_steps": 88
+        },
+        "training_code": {
+          "train.py@training": "a01587d5af2c1510468cb3e87897f3ab4dc15aa47dbb9a63ac8ae8e8355d5750",
+          "inputs.py@code": "ad3acc43c436d962f7cd40905b6790c2366df957296a169fb459590d7225fc8f",
+          "train_xlmr.py@XLMR-Gemma2-three-tests": "2da57ef8d666e4311acaec3d5219c7f3325352a3b287e89094bfb9b635fc4201",
+          "train_joint.py@PAWS-SNLI-MonTree": "76d470eaedda72cb86f80c46a810ea8baf1301d6301a01fd20703608bd5805ed",
+          "train_positive.py@mBERT-MonTree-positive-Test-A": "9344386683333c6f77d23ac0545b8467f33e2241a067d31f961404036ca213a7",
+          "train_mixed.py@mBERT-MonTree-90pct-Test-A": "1072d04e43eff68481086b3b68b46e668d6cc08fec9d5b4499ed4b19513f7ecf"
+        }
+      },
+      "capacity_check": {
+        "tokens": 2000,
+        "left_content_tokens": 998,
+        "right_content_tokens": 999,
+        "special_tokens": 3,
+        "forward_finite": true
+      },
+      "truncated_rows": 0,
+      "max_training_tokens": 644,
+      "class_weights": [
+        0.9627674838074937,
+        1.0402281032000886
+      ],
+      "trainable_parameters": 87185666,
+      "frozen_word_embeddings": true,
+      "optimizer": "AdamW",
+      "precision": "BF16 autocast with FP32 weights and Adam states"
+    },
+    "total_parameters_header_minus_known_buffers": 178997762,
+    "non_parameter_buffers": {},
+    "pair_head": {},
+    "shapes": {
+      "bert.embeddings.position_embeddings.weight": [
+        2000,
+        768
+      ],
+      "bert.embeddings.token_type_embeddings.weight": [
+        2,
+        768
+      ],
+      "bert.embeddings.word_embeddings.weight": [
+        119547,
+        768
+      ],
+      "bert.pooler.dense.bias": [
+        768
+      ],
+      "bert.pooler.dense.weight": [
+        768,
+        768
+      ],
+      "classifier.bias": [
+        2
+      ],
+      "classifier.weight": [
+        2,
+        768
+      ]
+    },
+    "adapter_like_tensor_keys": []
+  },
+  "xlmr": {
+    "selection": "paws_montree_mn60k",
+    "config": {
+      "add_cross_attention": false,
+      "architectures": [
+        "XLMRobertaForSequenceClassification"
+      ],
+      "attention_probs_dropout_prob": 0.1,
+      "bos_token_id": 0,
+      "classifier_dropout": null,
+      "dtype": "float32",
+      "eos_token_id": 2,
+      "hidden_act": "gelu",
+      "hidden_dropout_prob": 0.1,
+      "hidden_size": 768,
+      "id2label": {
+        "0": "not_paraphrase",
+        "1": "paraphrase"
+      },
+      "initializer_range": 0.02,
+      "intermediate_size": 3072,
+      "is_decoder": false,
+      "label2id": {
+        "not_paraphrase": 0,
+        "paraphrase": 1
+      },
+      "layer_norm_eps": 1e-05,
+      "max_position_embeddings": 2002,
+      "model_type": "xlm-roberta",
+      "num_attention_heads": 12,
+      "num_hidden_layers": 12,
+      "output_past": true,
+      "pad_token_id": 1,
+      "position_embedding_type": "absolute",
+      "position_extension": {
+        "input_max_length": 2000,
+        "method": "repeat pretrained usable absolute positions, then fine-tune",
+        "original_usable": 512,
+        "reserved_rows": 2
+      },
+      "tie_word_embeddings": true,
+      "transformers_version": "5.22.1",
+      "type_vocab_size": 1,
+      "use_cache": false,
+      "vocab_size": 250002
+    },
+    "tokenizer_config": {
+      "bos_token": "<s>",
+      "cls_token": "<s>",
+      "eos_token": "</s>",
+      "model_max_length": 2000,
+      "pad_token": "<pad>",
+      "sep_token": "</s>",
+      "tokenizer_class": "XLMRobertaTokenizer"
+    },
+    "tokenizer_model_type": "Unigram",
+    "tokenizer_vocab_count": 250002,
+    "pre_tokenizer": {
+      "type": "Sequence",
+      "pretokenizers": [
+        {
+          "type": "WhitespaceSplit"
+        },
+        {
+          "type": "Metaspace",
+          "replacement": "▁",
+          "prepend_scheme": "always",
+          "split": true
+        }
+      ]
+    },
+    "post_processor": {
+      "type": "TemplateProcessing",
+      "single": [
+        {
+          "SpecialToken": {
+            "id": "<s>",
+            "type_id": 0
+          }
+        },
+        {
+          "Sequence": {
+            "id": "A",
+            "type_id": 0
+          }
+        },
+        {
+          "SpecialToken": {
+            "id": "</s>",
+            "type_id": 0
+          }
+        }
+      ],
+      "pair": [
+        {
+          "SpecialToken": {
+            "id": "<s>",
+            "type_id": 0
+          }
+        },
+        {
+          "Sequence": {
+            "id": "A",
+            "type_id": 0
+          }
+        },
+        {
+          "SpecialToken": {
+            "id": "</s>",
+            "type_id": 0
+          }
+        },
+        {
+          "SpecialToken": {
+            "id": "</s>",
+            "type_id": 0
+          }
+        },
+        {
+          "Sequence": {
+            "id": "B",
+            "type_id": 0
+          }
+        },
+        {
+          "SpecialToken": {
+            "id": "</s>",
+            "type_id": 0
+          }
+        }
+      ],
+      "special_tokens": {
+        "</s>": {
+          "id": "</s>",
+          "ids": [
+            2
+          ],
+          "tokens": [
+            "</s>"
+          ]
+        },
+        "<s>": {
+          "id": "<s>",
+          "ids": [
+            0
+          ],
+          "tokens": [
+            "<s>"
+          ]
+        }
+      }
+    },
+    "training": {
+      "signature": {
+        "model": "xlmr",
+        "dataset": "paws_montree_mn60k",
+        "classes": [
+          "not_paraphrase",
+          "paraphrase"
+        ],
+        "train_rows": 99794,
+        "labels_0_1": [
+          48788,
+          51006
+        ],
+        "source_counts": {
+          "paws": 39943,
+          "montree": 5851,
+          "mn60k": 54000
+        },
+        "train_data_sha256": "19189ad2cf0efdc5bf4db978c4a2a0a82063ef19e988dfa0c8a17a0cbf84ed21",
+        "base_sha256": "6fd4797bc397c3b8b55d6bb5740366b57e6a3ce91c04c77f22aafc0c128e6feb",
+        "tokenizer_sha256": "a898ea75433890f6610f4e470b8ebeb0c21dce5c8dd61f892eb09eb5919d2e2c",
+        "train_token_receipt_sha256": "a6a481bf3bac16fe818e7a57e44b69d754fc242ceedb113f8fa43d1d7f1727fe",
+        "permutation_sha256": "cb8297e7e49431b30fe017f46bac94de9b548636dd73b242395ae5f9e98bed1c",
+        "capacity": 2000,
+        "seed": 42,
+        "epochs": 1,
+        "effective_batch": 64,
+        "optimization_steps": 1560,
+        "learning_rate": 2e-05,
+        "loss": "class-weighted CE on present classes",
+        "schedule": {
+          "type": "linear warmup, cosine to positive floor, zero after final update",
+          "minimum_applied_rate_ratio": 0.01,
+          "warmup_steps": 94
+        },
+        "training_code": {
+          "train.py@training": "a01587d5af2c1510468cb3e87897f3ab4dc15aa47dbb9a63ac8ae8e8355d5750",
+          "inputs.py@code": "ad3acc43c436d962f7cd40905b6790c2366df957296a169fb459590d7225fc8f",
+          "train_xlmr.py@XLMR-Gemma2-three-tests": "2da57ef8d666e4311acaec3d5219c7f3325352a3b287e89094bfb9b635fc4201",
+          "train_joint.py@PAWS-SNLI-MonTree": "76d470eaedda72cb86f80c46a810ea8baf1301d6301a01fd20703608bd5805ed",
+          "train_positive.py@mBERT-MonTree-positive-Test-A": "9344386683333c6f77d23ac0545b8467f33e2241a067d31f961404036ca213a7",
+          "train_mixed.py@mBERT-MonTree-90pct-Test-A": "1072d04e43eff68481086b3b68b46e668d6cc08fec9d5b4499ed4b19513f7ecf"
+        }
+      },
+      "capacity_check": {
+        "tokens": 2000,
+        "left_content_tokens": 998,
+        "right_content_tokens": 998,
+        "special_tokens": 4,
+        "forward_finite": true
+      },
+      "truncated_rows": 0,
+      "max_training_tokens": 876,
+      "class_weights": [
+        1.0227309994260885,
+        0.9782574599066777
+      ],
+      "trainable_parameters": 87186434,
+      "frozen_word_embeddings": true,
+      "optimizer": "AdamW",
+      "precision": "BF16 autocast with FP32 weights and Adam states"
+    },
+    "total_parameters_header_minus_known_buffers": 279187970,
+    "non_parameter_buffers": {},
+    "pair_head": {},
+    "shapes": {
+      "classifier.dense.bias": [
+        768
+      ],
+      "classifier.dense.weight": [
+        768,
+        768
+      ],
+      "classifier.out_proj.bias": [
+        2
+      ],
+      "classifier.out_proj.weight": [
+        2,
+        768
+      ],
+      "roberta.embeddings.position_embeddings.weight": [
+        2002,
+        768
+      ],
+      "roberta.embeddings.token_type_embeddings.weight": [
+        1,
+        768
+      ],
+      "roberta.embeddings.word_embeddings.weight": [
+        250002,
+        768
+      ]
+    },
+    "adapter_like_tensor_keys": []
+  },
+  "gemma2": {
+    "selection": "paws_mn60k",
+    "config": {
+      "architectures": [
+        "EmbeddingGemma2Model"
+      ],
+      "audio_config": null,
+      "audio_token_id": 258881,
+      "boa_token_id": 256000,
+      "boi_token_id": 255999,
+      "dtype": "float32",
+      "eoa_token_index": 258883,
+      "eoi_token_id": 258882,
+      "image_token_id": 258880,
+      "initializer_range": 0.02,
+      "model_type": "embedding_gemma2",
+      "text_config": {
+        "attention_bias": false,
+        "attention_dropout": 0.0,
+        "bos_token_id": 2,
+        "dtype": "float32",
+        "embedding_dim": 768,
+        "eos_token_id": 1,
+        "head_dim": 256,
+        "hidden_activation": "gelu_pytorch_tanh",
+        "hidden_size": 512,
+        "hidden_size_per_layer_input": 512,
+        "initializer_range": 0.02,
+        "intermediate_size": 2048,
+        "layer_types": [
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "full_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "full_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "full_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "full_attention"
+        ],
+        "max_position_embeddings": 262144,
+        "model_type": "embedding_gemma2_text",
+        "num_attention_heads": 4,
+        "num_hidden_layers": 24,
+        "num_key_value_heads": 2,
+        "pad_token_id": 0,
+        "per_layer_config": {
+          "05": {
+            "head_dim": 512,
+            "num_key_value_heads": 1
+          },
+          "11": {
+            "head_dim": 512,
+            "num_key_value_heads": 1
+          },
+          "17": {
+            "head_dim": 512,
+            "num_key_value_heads": 1
+          },
+          "23": {
+            "head_dim": 512,
+            "num_key_value_heads": 1
+          }
+        },
+        "rms_norm_eps": 1e-06,
+        "rope_parameters": {
+          "full_attention": {
+            "rope_theta": 1000000.0,
+            "rope_type": "default"
+          },
+          "sliding_attention": {
+            "rope_theta": 10000.0,
+            "rope_type": "default"
+          }
+        },
+        "sliding_window": 512,
+        "use_cache": false,
+        "vocab_size": 262144
+      },
+      "transformers_version": "5.22.1",
+      "use_cache": false,
+      "video_token_id": 258884,
+      "vision_config": null,
+      "vision_soft_tokens_per_image": 280
+    },
+    "tokenizer_config": {
+      "bos_token": "<bos>",
+      "eos_token": "<eos>",
+      "model_max_length": 2048,
+      "pad_token": "<pad>",
+      "tokenizer_class": "GemmaTokenizer"
+    },
+    "tokenizer_model_type": "BPE",
+    "tokenizer_vocab_count": 262144,
+    "pre_tokenizer": {
+      "type": "Split",
+      "pattern": {
+        "String": " "
+      },
+      "behavior": "MergedWithPrevious",
+      "invert": false
+    },
+    "post_processor": {
+      "type": "TemplateProcessing",
+      "single": [
+        {
+          "SpecialToken": {
+            "id": "<bos>",
+            "type_id": 0
+          }
+        },
+        {
+          "Sequence": {
+            "id": "A",
+            "type_id": 0
+          }
+        },
+        {
+          "SpecialToken": {
+            "id": "<eos>",
+            "type_id": 0
+          }
+        }
+      ],
+      "pair": [
+        {
+          "SpecialToken": {
+            "id": "<bos>",
+            "type_id": 0
+          }
+        },
+        {
+          "Sequence": {
+            "id": "A",
+            "type_id": 0
+          }
+        },
+        {
+          "SpecialToken": {
+            "id": "<eos>",
+            "type_id": 0
+          }
+        },
+        {
+          "SpecialToken": {
+            "id": "<bos>",
+            "type_id": 1
+          }
+        },
+        {
+          "Sequence": {
+            "id": "B",
+            "type_id": 1
+          }
+        },
+        {
+          "SpecialToken": {
+            "id": "<eos>",
+            "type_id": 1
+          }
+        }
+      ],
+      "special_tokens": {
+        "<bos>": {
+          "id": "<bos>",
+          "ids": [
+            2
+          ],
+          "tokens": [
+            "<bos>"
+          ]
+        },
+        "<eos>": {
+          "id": "<eos>",
+          "ids": [
+            1
+          ],
+          "tokens": [
+            "<eos>"
+          ]
+        }
+      }
+    },
+    "training": {
+      "signature": {
+        "model": "gemma2",
+        "dataset": "paws_mn60k",
+        "classes": [
+          "not_paraphrase",
+          "paraphrase"
+        ],
+        "train_rows": 93943,
+        "labels_0_1": [
+          48788,
+          45155
+        ],
+        "source_counts": {
+          "paws": 39943,
+          "mn60k": 54000
+        },
+        "train_data_sha256": "98a4b480c9a3274bb2ae30881413230fd16090b721bd08ba1c698bf337e7467b",
+        "base_sha256": "197a32965d4b1105faf060417baa899e193fb73cd401f42ec9295234d5553d79",
+        "tokenizer_sha256": "4d777ef5bdc1aa36227abdfb77c3e49e7b9c892d16e1b6bda41c393504828be4",
+        "train_token_receipt_sha256": "3ceac19b4ca3d05e2883b24ded0a180155fd19d4311c2938c848e84edcac2b4f",
+        "permutation_sha256": "714943402ec70fc45d527b9aebec6caeb56c1aa8db89e344d5fdf1439320a9a8",
+        "capacity": 2048,
+        "seed": 42,
+        "epochs": 1,
+        "effective_batch": 64,
+        "optimization_steps": 1468,
+        "learning_rate": 2e-05,
+        "loss": "class-weighted CE on present classes",
+        "schedule": {
+          "type": "linear warmup, cosine to positive floor, zero after final update",
+          "minimum_applied_rate_ratio": 0.01,
+          "warmup_steps": 88
+        },
+        "training_code": {
+          "train.py@training": "a01587d5af2c1510468cb3e87897f3ab4dc15aa47dbb9a63ac8ae8e8355d5750",
+          "inputs.py@code": "ad3acc43c436d962f7cd40905b6790c2366df957296a169fb459590d7225fc8f",
+          "train_joint.py@EmbeddingGemma2-PAWS-SNLI-MonTree": "0027b42952c7701a84d99446ba1cdf3f67d9021758af388af7a351e8e3b28851"
+        },
+        "base_revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
+        "capacity_per_sentence": 2048,
+        "prompt": "task: sentence similarity | query: "
+      },
+      "capacity_check": {
+        "prompted_sentence_tokens": 2048,
+        "embedding_dimension": 768,
+        "forward_finite": true
+      },
+      "truncated_rows": 0,
+      "max_training_tokens": 496,
+      "class_weights": [
+        0.9627674838074937,
+        1.0402281032000886
+      ],
+      "trainable_parameters": 136789506,
+      "frozen_word_embeddings": true,
+      "optimizer": "AdamW",
+      "precision": "BF16 autocast with FP32 weights and Adam states"
+    },
+    "total_parameters_header_minus_known_buffers": 271007234,
+    "non_parameter_buffers": {
+      "language_model.layers.0.layer_scalar": {
+        "dtype": "F32",
+        "shape": [
+          1
+        ]
+      },
+      "language_model.layers.1.layer_scalar": {
+        "dtype": "F32",
+        "shape": [
+          1
+        ]
+      },
+      "language_model.layers.10.layer_scalar": {
+        "dtype": "F32",
+        "shape": [
+          1
+        ]
+      },
+      "language_model.layers.11.layer_scalar": {
+        "dtype": "F32",
+        "shape": [
+          1
+        ]
+      },
+      "language_model.layers.12.layer_scalar": {
+        "dtype": "F32",
+        "shape": [
+          1
+        ]
+      },
+      "language_model.layers.13.layer_scalar": {
+        "dtype": "F32",
+        "shape": [
+          1
+        ]
+      },
+      "language_model.layers.14.layer_scalar": {
+        "dtype": "F32",
+        "shape": [
+          1
+        ]
+      },
+      "language_model.layers.15.layer_scalar": {
+        "dtype": "F32",
+        "shape": [
+          1
+        ]
+      },
+      "language_model.layers.16.layer_scalar": {
+        "dtype": "F32",
+        "shape": [
+          1
+        ]
+      },
+      "language_model.layers.17.layer_scalar": {
+        "dtype": "F32",
+        "shape": [
+          1
+        ]
+      },
+      "language_model.layers.18.layer_scalar": {
+        "dtype": "F32",
+        "shape": [
+          1
+        ]
+      },
+      "language_model.layers.19.layer_scalar": {
+        "dtype": "F32",
+        "shape": [
+          1
+        ]
+      },
+      "language_model.layers.2.layer_scalar": {
+        "dtype": "F32",
+        "shape": [
+          1
+        ]
+      },
+      "language_model.layers.20.layer_scalar": {
+        "dtype": "F32",
+        "shape": [
+          1
+        ]
+      },
+      "language_model.layers.21.layer_scalar": {
+        "dtype": "F32",
+        "shape": [
+          1
+        ]
+      },
+      "language_model.layers.22.layer_scalar": {
+        "dtype": "F32",
+        "shape": [
+          1
+        ]
+      },
+      "language_model.layers.23.layer_scalar": {
+        "dtype": "F32",
+        "shape": [
+          1
+        ]
+      },
+      "language_model.layers.3.layer_scalar": {
+        "dtype": "F32",
+        "shape": [
+          1
+        ]
+      },
+      "language_model.layers.4.layer_scalar": {
+        "dtype": "F32",
+        "shape": [
+          1
+        ]
+      },
+      "language_model.layers.5.layer_scalar": {
+        "dtype": "F32",
+        "shape": [
+          1
+        ]
+      },
+      "language_model.layers.6.layer_scalar": {
+        "dtype": "F32",
+        "shape": [
+          1
+        ]
+      },
+      "language_model.layers.7.layer_scalar": {
+        "dtype": "F32",
+        "shape": [
+          1
+        ]
+      },
+      "language_model.layers.8.layer_scalar": {
+        "dtype": "F32",
+        "shape": [
+          1
+        ]
+      },
+      "language_model.layers.9.layer_scalar": {
+        "dtype": "F32",
+        "shape": [
+          1
+        ]
+      }
+    },
+    "pair_head": {
+      "bias": {
+        "dtype": "F32",
+        "shape": [
+          2
+        ]
+      },
+      "weight": {
+        "dtype": "F32",
+        "shape": [
+          2,
+          2304
+        ]
+      }
+    },
+    "shapes": {
+      "language_model.embed_tokens.weight": [
+        262144,
+        512
+      ],
+      "language_model.embedding_projection.weight": [
+        768,
+        512
+      ]
+    },
+    "adapter_like_tensor_keys": []
+  },
+  "sources": {
+    "position_extension": {
+      "file": "train_joint.py",
+      "lines": {
+        "def extend": [
+          41
+        ],
+        "expanded.weight[reserved:]": [
+          52
+        ],
+        "requires_grad_(False)": [
+          64
+        ]
+      }
+    },
+    "training": {
+      "file": "train.py",
+      "lines": {
+        "params = {name:": [
+          157
+        ],
+        "params.update": [
+          160
+        ],
+        "trainable_parameters=": [
+          175
+        ],
+        "capacity = 2048": [
+          88
+        ]
+      }
+    },
+    "wrapper": {
+      "file": "run_original.py",
+      "lines": {
+        "def train": [
+          20
+        ],
+        "GEMMA_PY": [
+          17,
+          38
+        ]
+      }
+    },
+    "wrapper_fit": {
+      "file": "run.py",
+      "lines": {
+        "def fit": [
+          47
+        ],
+        "trainer.train": [
+          66
+        ]
+      }
+    },
+    "gemma_train": {
+      "file": "train_joint.py",
+      "lines": {
+        "def open_base": [
+          52
+        ],
+        "include_prompt": [
+          59
+        ],
+        "requires_grad_(False)": [
+          67
+        ],
+        "SoftmaxLoss": [
+          18,
+          69
+        ],
+        "def features": [
+          88
+        ],
+        "def logits_for": [
+          103
+        ],
+        "torch.cat": [
+          106
+        ]
+      }
+    },
+    "mbert_head": {
+      "file": "modeling_bert.py",
+      "lines": {
+        "class BertPooler": [
+          451
+        ],
+        "class BertForSequenceClassification": [
+          1065
+        ],
+        "pooled_output = self.dropout": [
+          1105,
+          1216
+        ],
+        "logits = self.classifier": [
+          1106,
+          1217,
+          1274
+        ]
+      }
+    },
+    "xlmr_head": {
+      "file": "modeling_xlm_roberta.py",
+      "lines": {
+        "class XLMRobertaClassificationHead": [
+          882
+        ],
+        "class XLMRobertaForSequenceClassification": [
+          910
+        ],
+        "add_pooling_layer=False": [
+          706,
+          817,
+          917,
+          1094,
+          1159
+        ]
+      }
+    },
+    "gemma_backbone": {
+      "file": "modeling_embedding_gemma2.py",
+      "lines": {
+        "class EmbeddingGemma2MLP": [
+          156
+        ],
+        "class EmbeddingGemma2TextPLE(": [
+          172
+        ],
+        "class EmbeddingGemma2TextPLEBlock": [
+          203
+        ],
+        "class EmbeddingGemma2Attention": [
+          310
+        ],
+        "self.is_causal = False": [
+          331
+        ],
+        "class EmbeddingGemma2EncoderLayer": [
+          392
+        ],
+        "class EmbeddingGemma2TextModel": [
+          477
+        ],
+        "self.embedding_projection = nn.Linear(config.hidden_size": [
+          505
+        ],
+        "hidden_states = self.norm": [
+          559
+        ],
+        "hidden_states = self.embedding_projection": [
+          560
+        ]
+      }
+    },
+    "gemma_window": {
+      "file": "masking_utils.py",
+      "lines": {
+        "def sliding_window_bidirectional_overlay": [
+          137
+        ],
+        "return abs(q_idx - kv_idx) <= sliding_window": [
+          145
+        ]
+      }
+    },
+    "token_inputs": {
+      "file": "inputs.py",
+      "lines": {
+        "if kind == \"gemma2\":": [
+          71,
+          109,
+          145
+        ],
+        "prompts =": [
+          74
+        ],
+        "enc = tokenizer(left, right": [
+          84
+        ],
+        "cut, expected = 0": [
+          94
+        ]
+      }
+    }
+  }
+}

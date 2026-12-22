@@ -1,0 +1,11 @@
+{
+  "train_lang": "en+mn",
+  "mt_model_name": "facebook/nllb-200-distilled-600M",
+  "src_lang": "eng_Latn",
+  "tgt_lang": "khk_Cyrl",
+  "mt_batch_size": 8,
+  "mt_max_length": 128,
+  "mt_num_beams": 1,
+  "mt_cache_mode": "reuse",
+  "extra_translate_to_mn": true
+}

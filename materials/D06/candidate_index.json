@@ -1,0 +1,242 @@
+[
+  {
+    "id": "P-EFE2A1DADE3B",
+    "group_id": "news09",
+    "split": "test"
+  },
+  {
+    "id": "P-8E829B04393E",
+    "group_id": "news04",
+    "split": "calibration"
+  },
+  {
+    "id": "P-7792EBD65788",
+    "group_id": "news05",
+    "split": "test"
+  },
+  {
+    "id": "P-23EB3AC5C727",
+    "group_id": "news02",
+    "split": "test"
+  },
+  {
+    "id": "P-2A16C835698D",
+    "group_id": "news03",
+    "split": "calibration"
+  },
+  {
+    "id": "P-D0FCE1DEFB12",
+    "group_id": "news12",
+    "split": "calibration"
+  },
+  {
+    "id": "P-602CF6009415",
+    "group_id": "news09",
+    "split": "test"
+  },
+  {
+    "id": "P-B802D7A878C1",
+    "group_id": "news05",
+    "split": "test"
+  },
+  {
+    "id": "P-A9469FF35AB3",
+    "group_id": "news03",
+    "split": "calibration"
+  },
+  {
+    "id": "P-FF3FFE53B312",
+    "group_id": "news01",
+    "split": "test"
+  },
+  {
+    "id": "P-4408BB156634",
+    "group_id": "news07",
+    "split": "test"
+  },
+  {
+    "id": "P-99035455EB3A",
+    "group_id": "news04",
+    "split": "calibration"
+  },
+  {
+    "id": "P-4DFC18C1C02B",
+    "group_id": "news03",
+    "split": "calibration"
+  },
+  {
+    "id": "P-2A433172F442",
+    "group_id": "news01",
+    "split": "test"
+  },
+  {
+    "id": "P-1ECF7D21932C",
+    "group_id": "news09",
+    "split": "test"
+  },
+  {
+    "id": "P-B8CB070C58D8",
+    "group_id": "news07",
+    "split": "test"
+  },
+  {
+    "id": "P-5D5482DAB138",
+    "group_id": "news06",
+    "split": "test"
+  },
+  {
+    "id": "P-E1412C080F4B",
+    "group_id": "news11",
+    "split": "calibration"
+  },
+  {
+    "id": "P-94E58B2A32BB",
+    "group_id": "news12",
+    "split": "calibration"
+  },
+  {
+    "id": "P-F4944FC06B38",
+    "group_id": "news07",
+    "split": "test"
+  },
+  {
+    "id": "P-2E89DD288687",
+    "group_id": "news07",
+    "split": "test"
+  },
+  {
+    "id": "P-70AA8CEF8130",
+    "group_id": "news06",
+    "split": "test"
+  },
+  {
+    "id": "P-2E3EDE8D2E69",
+    "group_id": "news10",
+    "split": "test"
+  },
+  {
+    "id": "P-6C90E38B01E7",
+    "group_id": "news08",
+    "split": "test"
+  },
+  {
+    "id": "P-4E632D8A1783",
+    "group_id": "news08",
+    "split": "test"
+  },
+  {
+    "id": "P-D7558D8960A3",
+    "group_id": "news05",
+    "split": "test"
+  },
+  {
+    "id": "P-2CC9D76FD970",
+    "group_id": "news03",
+    "split": "calibration"
+  },
+  {
+    "id": "P-6711A7052B9D",
+    "group_id": "news11",
+    "split": "calibration"
+  },
+  {
+    "id": "P-3B9CD86806E2",
+    "group_id": "news12",
+    "split": "calibration"
+  },
+  {
+    "id": "P-15D2EDC5FE85",
+    "group_id": "news01",
+    "split": "test"
+  },
+  {
+    "id": "P-89BB20AF07E9",
+    "group_id": "news12",
+    "split": "calibration"
+  },
+  {
+    "id": "P-57369F345FCD",
+    "group_id": "news08",
+    "split": "test"
+  },
+  {
+    "id": "P-65B0A82244D1",
+    "group_id": "news10",
+    "split": "test"
+  },
+  {
+    "id": "P-09C9E2F93909",
+    "group_id": "news02",
+    "split": "test"
+  },
+  {
+    "id": "P-1B1B960E55CE",
+    "group_id": "news06",
+    "split": "test"
+  },
+  {
+    "id": "P-89FBDC3FE287",
+    "group_id": "news04",
+    "split": "calibration"
+  },
+  {
+    "id": "P-4512A83E5D8F",
+    "group_id": "news11",
+    "split": "calibration"
+  },
+  {
+    "id": "P-6992DD28E219",
+    "group_id": "news11",
+    "split": "calibration"
+  },
+  {
+    "id": "P-AD1252BFA3FB",
+    "group_id": "news10",
+    "split": "test"
+  },
+  {
+    "id": "P-812E27EBD003",
+    "group_id": "news09",
+    "split": "test"
+  },
+  {
+    "id": "P-F4A352800E04",
+    "group_id": "news02",
+    "split": "test"
+  },
+  {
+    "id": "P-82C835C73779",
+    "group_id": "news10",
+    "split": "test"
+  },
+  {
+    "id": "P-7440D3E1EC74",
+    "group_id": "news02",
+    "split": "test"
+  },
+  {
+    "id": "P-94769CFCE8D0",
+    "group_id": "news06",
+    "split": "test"
+  },
+  {
+    "id": "P-A5EAF5301958",
+    "group_id": "news04",
+    "split": "calibration"
+  },
+  {
+    "id": "P-E427114D9FCE",
+    "group_id": "news01",
+    "split": "test"
+  },
+  {
+    "id": "P-666908D5A175",
+    "group_id": "news08",
+    "split": "test"
+  },
+  {
+    "id": "P-6530408287B0",
+    "group_id": "news05",
+    "split": "test"
+  }
+]

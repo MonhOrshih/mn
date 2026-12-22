@@ -1,0 +1,22 @@
+{
+  "goal": "Does averaging both orders of a Mongolian sentence pair improve classification by the frozen models?",
+  "scope": "Exploratory. Previously used test and dev sets. XLM-R dev order counts have already been observed. No model fitting, tuning or threshold selection on either split.",
+  "model_rule": "For each of the original 5-epoch models use logit(1) - logit(0). Average pair orientations A,B and B,A. For the two-model ensemble give the four contributions equal weight. A zero margin predicts 0.",
+  "primary": "Two-model mean of both orders versus the original equal-weight ensemble on 19000 pairs.",
+  "comparators": [
+    "XLM-R",
+    "mBERT",
+    "four-model stacking as previously fitted"
+  ],
+  "secondary": "Re-evaluate both sequences in reverse only if the two models disagree in the initial direction. No guaranteed symmetry. Pass counts are theoretical.",
+  "sets": [
+    "PAWS dev (7149)",
+    "combined test (19000)",
+    "PAWS",
+    "MN60k",
+    "MonTree",
+    "both sentences unseen (9127)"
+  ],
+  "seed": 42,
+  "cluster_replicates": 10000
+}

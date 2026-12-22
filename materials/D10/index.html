@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Өгүүлбэрийн төсөө · XLM-R ба mBERT</title>
+<style>
+:root{color-scheme:light;--paper:#f6f7fb;--ink:#172039;--muted:#606a82;--line:#dce1ed;--accent:#5141c8;--tint:#edebff;--ok:#08745f;--no:#ae4428}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+button,textarea,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:0;background:none;font-weight:600}
+button,select,.inline{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button,select{font-size:14px;padding:10px 14px;border-radius:9px;transition:background .16s}
+button:disabled{cursor:default;opacity:.58}
+button:focus-visible,select:focus-visible,input:focus-visible+span{outline:3px solid #aaa3fc;outline-offset:3px}
+svg{display:block;width:19px;height:19px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+.wrap{width:min(1040px,92%);margin:auto}
+.between{display:flex;justify-content:space-between;align-items:center;gap:16px}
+header{background:white;border-bottom:1px solid var(--line)}
+header>.wrap{min-height:72px}
+.brand{font-weight:700;font-size:19px;letter-spacing:-.025em;gap:12px}
+.brand svg{width:35px;height:35px}
+#status{font-size:13px;color:var(--muted);gap:8px}
+#status:before{content:"";width:8px;height:8px;border-radius:50%;background:#969bb1}
+#status.online:before{background:#0a9476;box-shadow:0 0 0 4px #e3f5ee}
+#status.offline:before{background:var(--no)}
+#about{margin-left:12px;padding-inline:10px;color:#4c5570}
+#about:hover,#clear:not(:disabled):hover{background:var(--tint);color:var(--accent)}
+main.wrap{padding:clamp(28px,5vh,58px) 0 36px}
+h1{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.035em;line-height:1.2}
+.heading{margin-bottom:24px}
+.example{position:relative;flex-shrink:0}
+.example svg{position:absolute;left:13px;color:var(--accent);pointer-events:none}
+.example svg:last-child{left:auto;right:11px;color:var(--muted);width:16px}
+select{appearance:none;background:white;padding:10px 38px 10px 41px;border:1px solid var(--line);font-weight:600}
+select:hover,#swap:hover,dialog button:hover{border-color:#bbb6ea;color:var(--accent)}
+.inputs,.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;position:relative}
+.entry,.result{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 3px #25336804}
+.entry{padding:20px 24px 14px;transition:border-color .15s,box-shadow .15s;display:flex;flex-direction:column}
+.entry:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #5141c815}
+.entry label{font-size:14px;font-weight:600;justify-content:flex-start;gap:10px;color:#444e69;cursor:text}
+.initial{background:var(--tint);color:var(--accent);display:grid;place-items:center;border-radius:7px;width:27px;height:27px;font-weight:700}
+textarea{display:block;font-size:19px;line-height:1.5;padding:0 4px 0 0;margin:16px 0 10px;width:100%;height:94px;min-height:76px;resize:vertical;flex:1 0 auto;outline:none;background:transparent;border:none}
+textarea::placeholder{color:#828ca2}
+.count{align-self:flex-end;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+#swap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:white;border:1px solid var(--line);border-radius:50%;width:42px;height:42px;box-shadow:0 3px 10px #2533680d;color:var(--accent)}
+#swap:hover{background:#f5f3ff}
+.actions{margin-top:20px}
+fieldset{padding:4px;border:1px solid #dfe3ef;display:flex;gap:3px;margin:0;background:#e9ecf5;border-radius:11px;min-width:0}
+fieldset label{position:relative;flex:1;cursor:pointer;font-size:14px;font-weight:600;color:#545f78;white-space:nowrap}
+fieldset input{position:absolute;opacity:0;width:1px;height:1px}
+fieldset span{display:block;text-align:center;border-radius:7px;padding:8px 20px}
+fieldset input:checked+span{background:#fff;box-shadow:0 1px 4px #151e3d17;color:var(--accent)}
+#clear{color:var(--muted);margin-right:2px}
+#run{background:var(--accent);color:white;padding:13px 24px;min-width:168px;box-shadow:0 3px 6px #5141c81a;font-size:15px}
+#run:not(:disabled):hover{background:#4234b2}
+#output{margin-top:34px;border-top:1px solid var(--line);padding-top:24px}
+h2{font-size:21px;letter-spacing:-.02em}
+#agreement{font-size:14px;color:var(--muted)}
+#agreement.diff{color:var(--no);font-weight:600}
+.results:not(:empty){margin-top:16px}
+.result{padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.result:only-child{grid-column:1/-1}
+.result h3{font-size:20px;letter-spacing:-.015em}
+.result p{font-size:13px;color:var(--muted);margin-top:3px}
+.verdict{font-size:20px;font-weight:650;letter-spacing:-.015em;color:var(--ok);gap:10px}
+.verdict svg{width:32px;height:32px;border-radius:50%;background:#dff6ee;padding:6px;stroke-width:2.4}
+.negative{color:var(--no)}
+.negative svg{background:#ffede4}
+#message{margin-top:14px;font-size:15px;color:var(--muted)}
+#message:empty{display:none}
+#message.error{color:var(--no)}
+footer{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px;margin-top:24px}
+footer svg{width:16px;height:16px}
+dialog{border:1px solid var(--line);border-radius:18px;width:min(490px,92vw);color:var(--ink);padding:24px;box-shadow:0 16px 80px #19203933}
+dialog::backdrop{background:#11183554}
+dialog p{color:var(--muted);font-size:15px;margin:16px 0 0}
+dialog button{padding:7px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:16px 0}
+th,td{text-align:right;padding:10px 0 10px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th{color:var(--muted);font-size:13px}
+@media(max-width:760px){
+ .wrap{width:min(94%,600px)}
+ header>.wrap{min-height:60px}
+ .brand{font-size:16px;gap:7px}
+ .brand svg{width:28px;height:28px}
+ #about{margin-left:0;padding:7px}
+ #about span{display:none}
+ #status{font-size:12px;gap:6px}
+ .heading,.actions{align-items:stretch;flex-direction:column}
+ .heading{gap:14px;margin-bottom:16px}
+ .example{align-self:flex-start}
+ .inputs,.results{grid-template-columns:1fr;gap:16px}
+ .entry{padding:14px 17px 10px}
+ textarea{height:68px;min-height:52px;font-size:17px;margin:10px 0 4px}
+ #swap{width:36px;height:36px;transform:translate(-50%,-50%) rotate(90deg)}
+ .actions{gap:12px;margin-top:16px}
+ fieldset span{padding:8px 6px}
+ .actions>.inline{justify-content:space-between}
+ #run{min-width:0;flex:1}
+ #output{margin-top:22px;padding-top:18px}
+ #agreement{font-size:13px}
+ .result{padding:15px 17px}
+ .verdict,.result h3{font-size:18px}
+ .results:not(:empty){margin-top:12px;gap:10px}
+}
+@media(max-width:390px){
+ .wrap{width:92%}
+ #status{font-size:0;gap:0}
+ #agreement{max-width:60%;text-align:right}
+ #run{padding:12px 10px}
+ #clear{padding:10px 5px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="display:none" aria-hidden="true">
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</svg>
+<header><div class="wrap between">
+  <div class="inline brand">
+    <svg viewBox="0 0 36 36" aria-hidden="true" stroke="none">
+      <rect width="36" height="36" rx="10" fill="#5141c8" style="stroke:none"/>
+      <path d="M9 20H7V9h15v4m5 3h2v11H14v-4" stroke="white" stroke-width="2.2"/>
+      <rect x="12" y="14" width="12" height="8" rx="2" fill="#c8c4ff" style="stroke:none"/>
+    </svg>
+    Өгүүлбэрийн төсөө
+  </div>
+  <div class="inline">
+    <span id="status" class="inline" role="status">Холбогдож байна</span>
+    <button id="about" type="button" aria-label="Загварын мэдээлэл" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>
+      <span>Загварын мэдээлэл</span>
+    </button>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="between heading">
+    <h1>Өгүүлбэр харьцуулах</h1>
+    <div class="inline example">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/></svg>
+      <select id="examples" aria-label="Жишээ сонгох">
+        <option value="">Жишээ сонгох</option>
+        <option value="order">Үгийн дараалал</option>
+        <option value="negation">Үгүйсгэл</option>
+        <option value="role">Үйлдэгч солих</option>
+        <option value="time">Цаг хугацаа</option>
+        <option value="rephrase">Өөрөөр найруулах</option>
+      </select>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </div>
+  </div>
+  <form id="form">
+    <div class="inputs">
+      <div class="entry">
+        <label class="inline" for="first"><span class="initial" aria-hidden="true">А</span>Эхний өгүүлбэр</label>
+        <textarea id="first" placeholder="Эхний өгүүлбэрээ оруулна уу" required spellcheck="false"></textarea>
+        <span class="count" id="first-count"></span>
+      </div>
+      <div class="entry">
+        <label class="inline" for="second"><span class="initial" aria-hidden="true">Б</span>Хоёр дахь өгүүлбэр</label>
+        <textarea id="second" placeholder="Хоёр дахь өгүүлбэрээ оруулна уу" required spellcheck="false"></textarea>
+        <span class="count" id="second-count"></span>
+      </div>
+      <button id="swap" type="button" title="Байрыг солих" aria-label="Өгүүлбэрийн байрыг солих">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg>
+      </button>
+    </div>
+    <div class="between actions">
+      <fieldset aria-label="Загвар сонгох">
+        <label><input type="radio" name="model" value="both" checked><span>Хоёуланг нь</span></label>
+        <label><input type="radio" name="model" value="xlmr"><span>XLM-R</span></label>
+        <label><input type="radio" name="model" value="mbert"><span>mBERT</span></label>
+      </fieldset>
+      <div class="inline">
+        <button id="clear" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16m-11 0V4h6v3M6 7l1 14h10l1-14m-8 4v6m4-6v6"/></svg>Цэвэрлэх
+        </button>
+        <button id="run" type="submit">Харьцуулах
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </form>
+  <section id="output" aria-live="polite" aria-atomic="true" hidden>
+    <div class="between"><h2>Үр дүн</h2><span id="agreement"></span></div>
+    <div id="results" class="results"></div>
+    <p id="message"></p>
+  </section>
+  <footer>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
+    Өгүүлбэрийг зөвхөн энэ компьютер дээр боловсруулна.
+  </footer>
+</main>
+<dialog id="info" aria-labelledby="info-title">
+  <div class="between"><h2 id="info-title">Загварын мэдээлэл</h2>
+    <button type="button" aria-label="Хаах" id="close"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+  </div>
+  <div id="details">Загварын мэдээллийг уншиж байна…</div>
+</dialog>
+<template id="card">
+  <article class="result">
+    <div><h3></h3><p></p></div>
+    <div class="inline verdict"><svg aria-hidden="true"><use/></svg><span></span></div>
+  </article>
+</template>
+<script>
+const el=id=>document.getElementById(id);
+const examples={
+  order:['Номин галт тэргээр Дархан руу явлаа.','Дархан руу Номин галт тэргээр явлаа.'],
+  negation:['Би өчигдөр номын санд очсон.','Би өчигдөр номын санд очоогүй.'],
+  role:['Бат Номинд ном бэлэглэв.','Номин Батад ном бэлэглэв.'],
+  time:['Хурал маргааш өглөө есөн цагт эхэлнэ.','Маргааш өглөө арван цагт хурал эхэлнэ.'],
+  rephrase:['Номын сан мягмар гараг бүр амардаг.','Мягмар гарагт номын сан ажилладаггүй.']
+};
+const inputs=[el('first'),el('second')];
+let revision=0;
+function changed(){
+  revision++;
+  el('output').hidden=true;
+  el('results').replaceChildren();
+  el('message').textContent=el('agreement').textContent='';
+  el('message').className=el('agreement').className='';
+  el('run').disabled=false;
+  for(const item of inputs)el(item.id+'-count').textContent=[...item.value].length+' тэмдэг';
+  el('clear').disabled=el('swap').disabled=!inputs.some(item=>item.value.length);
+}
+function setPair([a,b]){
+  el('first').value=a;
+  el('second').value=b;
+  changed();
+}
+for(const input of inputs)input.addEventListener('input',changed);
+for(const radio of document.querySelectorAll('[name=model]'))radio.addEventListener('change',changed);
+el('swap').onclick=()=>setPair([el('second').value,el('first').value]);
+el('clear').onclick=()=>{setPair(['','']);el('first').focus()};
+el('examples').onchange=e=>{
+  const example=examples[e.target.value];
+  if(!example)return;
+  setPair(example);
+  e.target.value='';
+  el('form').requestSubmit();
+};
+el('about').onclick=()=>el('info').showModal();
+el('close').onclick=()=>el('info').close();
+el('info').onclick=e=>{if(e.target===el('info'))el('info').close()};
+const fmt=n=>n.toLocaleString('en-US');
+async function health(){
+  try{
+    const res=await fetch('/health');
+    const {device,models}=await res.json();
+    const spec=models.xlmr;
+    el('status').textContent=(device==='cuda'?'GPU':'CPU')+' идэвхтэй';
+    el('status').className='inline online';
+    const lead=document.createElement('p');
+    if (spec.reference===false) {
+      lead.textContent='Таны сонгосон хоёр загвар ажиллаж байна. Нэг хосын хязгаар '+fmt(spec.limit)+' токен.';
+      el('details').replaceChildren(lead);
+      return;
+    }
+    lead.textContent='Хоёр загварыг PAWS, MonTree, MN60k сангийн '+fmt(spec.train_pairs)+' хосоор '+spec.epochs+' epoch сургасан. Нэг хосын хязгаар '+fmt(spec.limit)+' токен.';
+    const table=document.createElement('table');
+    table.innerHTML='<thead><tr><th>Загвар</th><th>Зөв ангилсан хос</th><th>ACC</th></tr></thead>';
+    const body=table.createTBody();
+    for(const item of Object.values(models)){
+      const row=body.insertRow();
+      row.insertCell().textContent=item.name;
+      row.insertCell().textContent=fmt(item.test_correct)+' / '+fmt(item.test_pairs);
+      row.insertCell().textContent=(100*item.test_correct/item.test_pairs).toFixed(2)+'%';
+    }
+    const note=document.createElement('p');
+    note.textContent='ACC нь нэгдсэн тестэд зөв ангилсан хосын хувь. Загвар бүр өгүүлбэрийг өөрийн токенжуулагчаар задалдаг тул токены тоо зөрж болно.';
+    el('details').replaceChildren(lead,table,note);
+  }catch{
+    el('status').textContent='Холболт тасарсан';
+    el('status').className='inline offline';
+    el('details').textContent='Сервертэй холбогдож чадсангүй. start.cmd файлыг ажиллуулна уу.';
+  }
+}
+function showResult(prediction){
+  const card=el('card').content.cloneNode(true);
+  card.querySelector('h3').textContent=prediction.model==='xlmr'?'XLM-R':'mBERT';
+  card.querySelector('p').textContent=fmt(prediction.tokens)+' токен';
+  card.querySelector('.verdict').classList.toggle('negative',prediction.label===0);
+  card.querySelector('use').setAttribute('href',prediction.label===1?'#check':'#cross');
+  card.querySelector('.verdict span').textContent=prediction.result;
+  el('results').appendChild(card);
+}
+el('form').onsubmit=async event=>{
+  event.preventDefault();
+  changed();
+  const current=revision;
+  const model=el('form').elements.model.value;
+  const [text1,text2]=inputs.map(item=>item.value.trim());
+  el('output').hidden=false;
+  el('run').disabled=true;
+  el('message').textContent='Шалгаж байна…';
+  try{
+    const response=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text1,text2,model})});
+    const data=await response.json();
+    if(current!==revision)return;
+    if(!response.ok)throw new Error(data.error||'Дахин оролдоно уу.');
+    el('message').textContent='';
+    if(model==='both'){
+      showResult(data.results.xlmr);
+      showResult(data.results.mbert);
+      el('agreement').textContent=data.agree?'Хоёр загварын хариу таарлаа':'Хоёр загварын хариу зөрлөө';
+      el('agreement').classList.toggle('diff',!data.agree);
+    }else showResult(data);
+    if(!el('status').classList.contains('online'))health();
+  }catch(error){
+    if(current!==revision)return;
+    el('message').className='error';
+    if(error instanceof TypeError){
+      el('message').textContent='Сервертэй холбогдож чадсангүй. start.cmd файлыг ажиллуулна уу.';
+      health();
+    }else el('message').textContent=error.message;
+  }finally{if(current===revision)el('run').disabled=false}
+};
+health();
+setPair(examples.order);
+el('form').requestSubmit();
+</script>
+</body>
+</html>

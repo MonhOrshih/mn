@@ -1,0 +1,4 @@
+model,test_rows,correct,accuracy_pct,tn,fp,fn,tp
+mBERT,8000,7451,93.1375,4122,342,207,3329
+EmbeddingGemma 2,8000,6378,79.725,3536,928,694,2842
+XLM-R-base,8000,7406,92.575,4125,339,255,3281

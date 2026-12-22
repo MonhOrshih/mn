@@ -1,0 +1,36 @@
+{
+  "inputs": {
+    "train": "6cbd838e41ebff46c65ffd6e529913da551878ab3b13c39aab97f934e9874c4f",
+    "dev": "2aad0eb3fdea130a2b8b2de3cc01dced84e245c13520ac2649308ffa1b958ad6",
+    "paws": "fc7f0c21866eb3e358d6bfaa48ca7d33e4a139071b90b9b79378a7399d16906d",
+    "mn60k": "e526512d6b4085f677d2920f9d14fb0c7d0130aa006156479a0396f0d9faaac9",
+    "montree": "0c9c0e3688ed90778da899098d8ef139a73d2f8bb9100c7465b665682e775a8b",
+    "mt_new": "e62890144905ad6ab3048461525bc0058b4c3030b282ab7eb550d5988ec100a8"
+  },
+  "thresholds": {
+    "word_dice": 0.7692307692307693,
+    "word_tfidf": 0.78104570875,
+    "char_tfidf": 0.783011853503
+  },
+  "legacy_thresholds": [
+    {
+      "method": "word_dice",
+      "threshold": "0.7692307692307693",
+      "dev_correct": "4465"
+    },
+    {
+      "method": "word_tfidf",
+      "threshold": "0.780102398759",
+      "dev_correct": "4404"
+    },
+    {
+      "method": "char_tfidf",
+      "threshold": "0.782913049435",
+      "dev_correct": "4623"
+    }
+  ],
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "numpy": "2.5.4",
+  "sklearn": "1.9.1",
+  "legacy_predictions_sha256": "40c844ab22f9d234210a862b2d7bddb8f29ef7e91925c7a18ee749b3646883bb"
+}

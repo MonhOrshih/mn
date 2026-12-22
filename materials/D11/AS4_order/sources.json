@@ -1,0 +1,72 @@
+{
+  "input": {
+    "features_sha256": "d42c27cc9e5d0d9a2de3efa7ef6ab0b40d3404a23391eb08cc0d831891b49c68",
+    "source_sha256": "573a9dcbe2f147142ce0558a314905ecb6cdeb6a0e2f2d64a000c3c988016e45",
+    "inputs": {
+      "training_sha256": "1149ff3a2b079d00ce093b40bb26743da5a64444b022f324340cece77728033a",
+      "protocol_sha256": "e2a23567ee0568306641b827b832a2d3a8902a2f4a9677b0e5ba5a31f2e9aa6d",
+      "baseline_train_sha256": "8d26332c7c518e0a31d9817e69103f34d4b4eaf19b9769a00313ac3de7460ccb",
+      "validation_sha256": "2aad0eb3fdea130a2b8b2de3cc01dced84e245c13520ac2649308ffa1b958ad6",
+      "test_sha256": {
+        "paws": "fc7f0c21866eb3e358d6bfaa48ca7d33e4a139071b90b9b79378a7399d16906d",
+        "mn60k": "e526512d6b4085f677d2920f9d14fb0c7d0130aa006156479a0396f0d9faaac9",
+        "montree": "242d0eca7274e63e574178b0c6a433600e2d0aa2ec48394aead1264a8f2dc451"
+      },
+      "models": {
+        "mbert": {
+          "baseline_sha256": "3575d25cb0d5c16166b4b25be4f7ba8a654451eb00091a39b75ebe39374a507a",
+          "candidate_sha256": "745d3fe7c034676dcd656bd597a6f27b039e90276edae514e31bafefa45ff24e",
+          "baseline_predictions_sha256": "a42c0873f43029cd7de0780e87b4286d38f8f7bce4cfa61338a734cef6152e0b",
+          "selected_sha256": "310c7b5eaef01e97ef05e403441284a804ba8cd1dcd0f634822463e5e11454ab"
+        },
+        "xlmr": {
+          "baseline_sha256": "986093ac3360bf6fc6b7b41906e4481f5ba1d609944ea6dfc61ed61b087fe243",
+          "candidate_sha256": "7609bc39ef1352590ad62064d22a5c9633bd4153599d5515d850e03bb4382ae6",
+          "baseline_predictions_sha256": "d46da14f130a758eeafec1991c8a2716e05332b5c5aafb077eb90e0f5e409c8f",
+          "selected_sha256": "35fbe511e20bebffe64e891aa91e479863bf7fbb0ddd9ec4236c46f82ddc8324"
+        }
+      },
+      "code_sha256": {
+        "compare.py": "6bb85a8cf3d6713b65d2731cc19bb12293ea6787b08699217de0dab8dd81c03e",
+        "common5.py": "f64a7c5629d29e12eb1381fc9e60fa853243d9abc527f38cf6afff301b7f37be",
+        "evaluate.py": "a2224bbf90adb0fb41e71b77969c54299c2f6055134cc9ac517469d8dfb80690",
+        "evaluate_joint.py": "1a818bc2b5da5d4e376af466cf8cc1ba7ba6b448f4768a9c0954a66bc0d381eb"
+      }
+    },
+    "english_sha256": {
+      "dev": "d824d550aa48c312967c89b102573f3452a62463a1d61e9eb840ed6ca996fe21",
+      "test": "03d236378ee4e2e034399f29cf3cc6b35602b219926136f2ae8072f6440d226d"
+    }
+  },
+  "stacked_decisions": "84ade042088b05da8effeac14319bbb1a12265841e202fb1761df5d798019978",
+  "reverse_passes": {
+    "xlmr_dev.csv.gz": {
+      "sha256": "144e977fbfa3603648c22ed0e5dc8b4b525262e00d64a76193c95b38ab7999eb",
+      "n": 7149,
+      "max_tokens": 477,
+      "identical_token_rows": 304
+    },
+    "mbert_dev.csv.gz": {
+      "sha256": "a99117ebe74f74c20bd39e7636da6ba43f5070976a16d9c15c073028976db296",
+      "n": 7149,
+      "max_tokens": 635,
+      "identical_token_rows": 306
+    },
+    "xlmr_test.csv.gz": {
+      "sha256": "64cdd1241259b1b99b964d5fef0fe492295d2ff39022078f5502f3984ac7cc99",
+      "n": 19000,
+      "max_tokens": 163,
+      "identical_token_rows": 5
+    },
+    "mbert_test.csv.gz": {
+      "sha256": "eeace19c5427fa82306284fadec1245c359ea8fdc5bc2a6486ded1524bd26270",
+      "n": 19000,
+      "max_tokens": 217,
+      "identical_token_rows": 5
+    }
+  },
+  "precision": "Original FP32 checkpoint, SDPA CUDA BF16, unchanged tokenization, cap 2000, no truncation",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "torch": "2.8.0+cu128",
+  "paired_sha256": "fcfbccf7fe3b7ea9509a73683cb4a18415c54b816518d1e4078463741f2edb20"
+}

@@ -1,0 +1,17 @@
+first,second,test,rows,first_only,second_only,second_minus_first_pp,p_exact,p_holm
+e5_mbert_paws_montree_mn60k,e5_xlmr_paws_montree_mn60k,pooled,19000,888,1001,0.5947368421052631,0.009949813844230257,0.08954832459807231
+e5_mbert_paws_montree_mn60k,e5_xlmr_paws_montree_mn60k,paws,8000,717,721,0.05,0.936947246165858,1.0
+e5_mbert_paws_montree_mn60k,e5_xlmr_paws_montree_mn60k,mn60k,6000,156,264,1.8,1.529868969740853e-07,2.1418165576371943e-06
+e5_mbert_paws_montree_mn60k,e5_xlmr_paws_montree_mn60k,montree,5000,15,16,0.02,1.0,1.0
+e3_mbert_paws_montree_mn60k,e5_mbert_paws_montree_mn60k,pooled,19000,443,550,0.5631578947368421,0.0007606451697765544,0.008367096867542098
+e3_mbert_paws_montree_mn60k,e5_mbert_paws_montree_mn60k,paws,8000,329,395,0.825,0.015646688941265665,0.12517351153012532
+e3_mbert_paws_montree_mn60k,e5_mbert_paws_montree_mn60k,mn60k,6000,109,145,0.6,0.027887436371123148,0.19521205459786203
+e3_mbert_paws_montree_mn60k,e5_mbert_paws_montree_mn60k,montree,5000,5,10,0.1,0.3017578125,1.0
+e3_xlmr_paws_montree_mn60k,e5_xlmr_paws_montree_mn60k,pooled,19000,342,517,0.9210526315789473,2.571851216299023e-09,3.857776824448535e-08
+e3_xlmr_paws_montree_mn60k,e5_xlmr_paws_montree_mn60k,paws,8000,263,365,1.275,5.377842938733372e-05,0.0006453411526480046
+e3_xlmr_paws_montree_mn60k,e5_xlmr_paws_montree_mn60k,mn60k,6000,72,143,1.1833333333333333,1.4652720060967876e-06,1.904853607925824e-05
+e3_xlmr_paws_montree_mn60k,e5_xlmr_paws_montree_mn60k,montree,5000,7,9,0.04,0.803619384765625,1.0
+e3_gemma2_paws_montree_mn60k,e5_gemma2_paws_montree_mn60k,pooled,19000,1323,1388,0.34210526315789475,0.21899738169420135,1.0
+e3_gemma2_paws_montree_mn60k,e5_gemma2_paws_montree_mn60k,paws,8000,876,916,0.5,0.35690327297996305,1.0
+e3_gemma2_paws_montree_mn60k,e5_gemma2_paws_montree_mn60k,mn60k,6000,413,334,-1.3166666666666667,0.0042880690226464865,0.04288069022646487
+e3_gemma2_paws_montree_mn60k,e5_gemma2_paws_montree_mn60k,montree,5000,34,138,2.08,4.605473988366557e-16,7.368758381386491e-15

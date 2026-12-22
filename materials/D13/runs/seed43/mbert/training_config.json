@@ -1,0 +1,72 @@
+{
+  "signature": {
+    "model": "mbert",
+    "dataset": "paws_montree_mn60k",
+    "classes": [
+      "not_paraphrase",
+      "paraphrase"
+    ],
+    "train_rows": 139026,
+    "labels_0_1": [
+      49462,
+      89564
+    ],
+    "source_counts": {
+      "paws": 39943,
+      "montree": 45083,
+      "mn60k": 54000
+    },
+    "train_data_sha256": "6cbd838e41ebff46c65ffd6e529913da551878ab3b13c39aab97f934e9874c4f",
+    "base_sha256": "876f584f15ebf14887dec17539c114bb99a032e96b9e72507a51c41e205337fc",
+    "tokenizer_sha256": "f4a4d5bf7301717e261fafbe26e1eb967f6ba4cb3ae0ab7a29f4642ec229f386",
+    "train_token_receipt_sha256": "0be20f695694d4fe000911798787c2e506e4924219b115774ba74f9e38df1b06",
+    "epoch_permutation_sha256": [
+      "e3c28e897753d9fca1fdc8e0a173d5933e452f2e964ecb7e80e5bd9eb081383b",
+      "5683ccf59bc18a89f80cb3ece6aa4c850f3e11c5114b5d45a281058feaceeb1c",
+      "0ded9d23e5795a09bcaed5ad9669c99c3982d13a390d173e748015385a6f16a9",
+      "3c83dbd18db3107cf0d62810eb021de01f6cd1d0a4cdfd0888fb192b6f2731a8",
+      "2d7833d324447a8d6e9fd87c3d92fa747d296bac11182350b2d4800f47acdaf8"
+    ],
+    "steps_per_epoch": 2173,
+    "capacity": 2000,
+    "seed": 43,
+    "epochs": 5,
+    "effective_batch": 64,
+    "optimization_steps": 10865,
+    "learning_rate": 2e-05,
+    "loss": "class-weighted CE on present classes",
+    "schedule": {
+      "type": "linear warmup, cosine to positive floor, zero after final update",
+      "minimum_applied_rate_ratio": 0.01,
+      "warmup_steps": 130,
+      "cycle_steps": 2173,
+      "repeated_each_epoch": true
+    },
+    "training_code": {
+      "multi_epoch.py@training": "62465ba8ff3875448fadb3dac8a62c265211525a1849130350c7c2c3462453c4",
+      "train.py@training": "a01587d5af2c1510468cb3e87897f3ab4dc15aa47dbb9a63ac8ae8e8355d5750",
+      "inputs.py@code": "ad3acc43c436d962f7cd40905b6790c2366df957296a169fb459590d7225fc8f",
+      "train_xlmr.py@XLMR-Gemma2-three-tests": "2da57ef8d666e4311acaec3d5219c7f3325352a3b287e89094bfb9b635fc4201",
+      "train_joint.py@PAWS-SNLI-MonTree": "76d470eaedda72cb86f80c46a810ea8baf1301d6301a01fd20703608bd5805ed",
+      "train_positive.py@mBERT-MonTree-positive-Test-A": "9344386683333c6f77d23ac0545b8467f33e2241a067d31f961404036ca213a7",
+      "train_mixed.py@mBERT-MonTree-90pct-Test-A": "1072d04e43eff68481086b3b68b46e668d6cc08fec9d5b4499ed4b19513f7ecf"
+    }
+  },
+  "capacity_check": {
+    "tokens": 2000,
+    "left_content_tokens": 998,
+    "right_content_tokens": 999,
+    "special_tokens": 3,
+    "forward_finite": true
+  },
+  "truncated_rows": 0,
+  "max_training_tokens": 644,
+  "class_weights": [
+    1.4053819093445474,
+    0.7761265687106427
+  ],
+  "trainable_parameters": 87185666,
+  "frozen_word_embeddings": true,
+  "optimizer": "AdamW",
+  "precision": "BF16 autocast with FP32 weights and Adam states"
+}

@@ -1,0 +1,81 @@
+{
+  "id": "gmunkhtur/paraphrase-mongolian-minilm-mn_v2",
+  "sha": "d942f566c5054b3c6e083ffcb492d209cc9a8ccd",
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "52fa044089d473e25f3d017cbd4dfbc990156277",
+      "size": 1619
+    },
+    {
+      "rfilename": "1_Pooling/config.json",
+      "blobId": "a97f8d140b6aee43dfac9fc4521b2842657c5608",
+      "size": 296
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "00c9a05174cb2ba50bfd5f9ab5fec77cb2c1e98c",
+      "size": 20854
+    },
+    {
+      "rfilename": "config.json",
+      "blobId": "5de27de01f3107e5d231ccc6a789df8ea00d43fe",
+      "size": 701
+    },
+    {
+      "rfilename": "config_sentence_transformers.json",
+      "blobId": "cad187ac035caea59d3e4e0d1e280b1d9dcb8f32",
+      "size": 205
+    },
+    {
+      "rfilename": "model.safetensors",
+      "blobId": "816b3b0fe9d978e369d91626e3ad1350a9bde3e8",
+      "size": 470637416,
+      "lfs": {
+        "sha256": "b02bcf1dc4ce261d937c876cd7b5bb8295150e25ae05083db7c4645815868cd8",
+        "size": 470637416,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "modules.json",
+      "blobId": "f7640f94e81bb7f4f04daf1668850b38763a13d9",
+      "size": 229
+    },
+    {
+      "rfilename": "sentence_bert_config.json",
+      "blobId": "5fd10429389515d3e5cccdeda08cae5fea1ae82e",
+      "size": 53
+    },
+    {
+      "rfilename": "special_tokens_map.json",
+      "blobId": "b1879d702821e753ffe4245048eee415d54a9385",
+      "size": 964
+    },
+    {
+      "rfilename": "tokenizer.json",
+      "blobId": "e3420945e193cc0791136cdc6e5cd69801c838af",
+      "size": 17082987,
+      "lfs": {
+        "sha256": "cad551d5600a84242d0973327029452a1e3672ba6313c2a3c3d69c4310e12719",
+        "size": 17082987,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "tokenizer_config.json",
+      "blobId": "facf4436a8f11c26085c16a14f4e576853927a9e",
+      "size": 1447
+    },
+    {
+      "rfilename": "unigram.json",
+      "blobId": "2faa9ec874108d53a017ff2c7ab98d155fb21a82",
+      "size": 14763260,
+      "lfs": {
+        "sha256": "da145b5e7700ae40f16691ec32a0b1fdc1ee3298db22a31ea55f57a966c4a65d",
+        "size": 14763260,
+        "pointerSize": 133
+      }
+    }
+  ]
+}

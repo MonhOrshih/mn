@@ -1,0 +1,152 @@
+{
+  "all_MN_to_MT": {
+    "training_or_reference_unique": 31707,
+    "test_or_compared_unique": 31603,
+    "shared_unique": 22665,
+    "shared_pct_of_compared": 71.72,
+    "rows_matching": 39236,
+    "rows_total": 50000
+  },
+  "all_MT_to_MN": {
+    "training_or_reference_unique": 31603,
+    "test_or_compared_unique": 31707,
+    "shared_unique": 22665,
+    "shared_pct_of_compared": 71.48,
+    "rows_matching": 42930,
+    "rows_total": 60000
+  },
+  "old": {
+    "MT_to_MT": {
+      "training_or_reference_unique": 29428,
+      "test_or_compared_unique": 4691,
+      "shared_unique": 2516,
+      "shared_pct_of_compared": 53.63,
+      "rows_matching": 2754,
+      "rows_total": 5000
+    },
+    "MN_to_MT": {
+      "training_or_reference_unique": 28531,
+      "test_or_compared_unique": 4691,
+      "shared_unique": 3287,
+      "shared_pct_of_compared": 70.07,
+      "rows_matching": 3556,
+      "rows_total": 5000
+    },
+    "MT_to_MN": {
+      "training_or_reference_unique": 29428,
+      "test_or_compared_unique": 3176,
+      "shared_unique": 2109,
+      "shared_pct_of_compared": 66.4,
+      "rows_matching": 4015,
+      "rows_total": 6000
+    },
+    "MN_to_MN": {
+      "training_or_reference_unique": 28531,
+      "test_or_compared_unique": 3176,
+      "shared_unique": 0,
+      "shared_pct_of_compared": 0.0,
+      "rows_matching": 0,
+      "rows_total": 6000
+    },
+    "both_to_MT": {
+      "training_or_reference_unique": 38794,
+      "test_or_compared_unique": 4691,
+      "shared_unique": 3756,
+      "shared_pct_of_compared": 80.07,
+      "rows_matching": 4055,
+      "rows_total": 5000
+    },
+    "both_to_both": {
+      "training_or_reference_unique": 38794,
+      "test_or_compared_unique": 7500,
+      "shared_unique": 5649,
+      "shared_pct_of_compared": 75.32,
+      "rows_matching": 8070,
+      "rows_total": 11000
+    },
+    "train_vs_train": {
+      "training_or_reference_unique": 28531,
+      "test_or_compared_unique": 29428,
+      "shared_unique": 19165,
+      "shared_pct_of_compared": 65.13,
+      "rows_matching": 31816,
+      "rows_total": 45000
+    },
+    "test_vs_test": {
+      "training_or_reference_unique": 3176,
+      "test_or_compared_unique": 4691,
+      "shared_unique": 367,
+      "shared_pct_of_compared": 7.82,
+      "rows_matching": 384,
+      "rows_total": 5000
+    },
+    "MT_test_also_in_both_training_sets": 2047
+  },
+  "D13": {
+    "MT_to_MT": {
+      "training_or_reference_unique": 28466,
+      "test_or_compared_unique": 3137,
+      "shared_unique": 0,
+      "shared_pct_of_compared": 0.0,
+      "rows_matching": 0,
+      "rows_total": 4917
+    },
+    "MN_to_MT": {
+      "training_or_reference_unique": 28531,
+      "test_or_compared_unique": 3137,
+      "shared_unique": 0,
+      "shared_pct_of_compared": 0.0,
+      "rows_matching": 0,
+      "rows_total": 4917
+    },
+    "MT_to_MN": {
+      "training_or_reference_unique": 28466,
+      "test_or_compared_unique": 3176,
+      "shared_unique": 0,
+      "shared_pct_of_compared": 0.0,
+      "rows_matching": 0,
+      "rows_total": 6000
+    },
+    "MN_to_MN": {
+      "training_or_reference_unique": 28531,
+      "test_or_compared_unique": 3176,
+      "shared_unique": 0,
+      "shared_pct_of_compared": 0.0,
+      "rows_matching": 0,
+      "rows_total": 6000
+    },
+    "both_to_MT": {
+      "training_or_reference_unique": 36592,
+      "test_or_compared_unique": 3137,
+      "shared_unique": 0,
+      "shared_pct_of_compared": 0.0,
+      "rows_matching": 0,
+      "rows_total": 4917
+    },
+    "both_to_both": {
+      "training_or_reference_unique": 36592,
+      "test_or_compared_unique": 4053,
+      "shared_unique": 0,
+      "shared_pct_of_compared": 0.0,
+      "rows_matching": 0,
+      "rows_total": 10917
+    },
+    "train_vs_train": {
+      "training_or_reference_unique": 28531,
+      "test_or_compared_unique": 28466,
+      "shared_unique": 20405,
+      "shared_pct_of_compared": 71.68,
+      "rows_matching": 35372,
+      "rows_total": 45083
+    },
+    "test_vs_test": {
+      "training_or_reference_unique": 3176,
+      "test_or_compared_unique": 3137,
+      "shared_unique": 2260,
+      "shared_pct_of_compared": 72.04,
+      "rows_matching": 3864,
+      "rows_total": 4917
+    },
+    "MT_test_also_in_both_training_sets": 0
+  }
+}

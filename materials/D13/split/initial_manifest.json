@@ -1,0 +1,120 @@
+{
+  "input_file": "MonTree_86105_clean_50000.csv",
+  "input_sha256": "a9122c5dc924613b64337d2d9712db463e91df39f51db138fdccea1d303cfba3",
+  "policy": "random_rows",
+  "seed": 42,
+  "selection": "random.Random(42).sample(range(50000), 5000) in original CSV data row order, without replacement; preserve the historical MN60k and PAWS splits. Connected components used for diagnostics only.",
+  "rows": 50000,
+  "normalization": "Unicode NFKC, casefold, word characters, single spaces",
+  "grouping": "Connected components over both MonTree endpoints and both MN60k endpoints linked to their original MN60k group_id",
+  "historical_montree_test_rows": 4917,
+  "old_test_mn_groups_moved_to_train": [],
+  "old_train_mn_groups_moved_to_test": [],
+  "internal_train_test_overlap": {
+    "shared_sentences": 4717,
+    "shared_unordered_pairs": 0,
+    "shared_left_sentences": 2516,
+    "test_rows_with_training_endpoint": 3426,
+    "test_rows_with_training_pair": 0
+  },
+  "cross_corpus_opposite_split_overlap": {
+    "train": {
+      "shared_sentences": 2412,
+      "shared_unordered_pairs": 7,
+      "shared_components": 581,
+      "montree_rows_in_shared_components": 4424,
+      "opposite_mn60k_rows_in_shared_components": 5810,
+      "montree_rows_with_shared_endpoint": 3928,
+      "montree_rows_with_shared_pair": 7,
+      "opposite_mn60k_rows_with_shared_endpoint": 5047,
+      "opposite_mn60k_rows_with_shared_pair": 7
+    },
+    "test": {
+      "shared_sentences": 3688,
+      "shared_unordered_pairs": 7,
+      "shared_components": 2693,
+      "montree_rows_in_shared_components": 4507,
+      "opposite_mn60k_rows_in_shared_components": 26960,
+      "montree_rows_with_shared_endpoint": 3970,
+      "montree_rows_with_shared_pair": 7,
+      "opposite_mn60k_rows_with_shared_endpoint": 11643,
+      "opposite_mn60k_rows_with_shared_pair": 7
+    }
+  },
+  "paws_overlap_with_all_montree": {
+    "train": {
+      "shared_sentences": 0,
+      "shared_unordered_pairs": 0
+    },
+    "test": {
+      "shared_sentences": 0,
+      "shared_unordered_pairs": 0
+    },
+    "validation": {
+      "shared_sentences": 0,
+      "shared_unordered_pairs": 0
+    }
+  },
+  "duplicate_unordered_input_pair_ids": [
+    [
+      "3523",
+      "17811"
+    ]
+  ],
+  "splits": {
+    "train": {
+      "file": "train.jsonl",
+      "sha256": "3b840137eba579b1a915867a5f5cc990337a16fdc12019d0585eb8cf7e9c9041",
+      "pairs": 45000,
+      "labels": {
+        "0": 676,
+        "1": 44324
+      },
+      "sources": 29428,
+      "groups": 5807,
+      "csv_sha256": "5bd52740c1e9d9d2399336712d96d9ae8b46d85f8299fb63fb4f998219e8ca9e"
+    },
+    "test": {
+      "file": "test.jsonl",
+      "sha256": "242d0eca7274e63e574178b0c6a433600e2d0aa2ec48394aead1264a8f2dc451",
+      "pairs": 5000,
+      "labels": {
+        "0": 69,
+        "1": 4931
+      },
+      "sources": 4691,
+      "groups": 2996,
+      "csv_sha256": "769726af43ff38ffff29b650f101619bb60b7111789dd82a57fa9748ca3061c3"
+    }
+  },
+  "mn60k": {
+    "splits": {
+      "train": {
+        "file": "train.jsonl",
+        "sha256": "73822d673df1d9fd9f6d034f61f626221706c181a23da66bd789235998664fe8",
+        "pairs": 54000,
+        "labels": {
+          "0": 27000,
+          "1": 27000
+        },
+        "sources": 5400,
+        "groups": 5400
+      },
+      "test": {
+        "file": "test.jsonl",
+        "sha256": "e526512d6b4085f677d2920f9d14fb0c7d0130aa006156479a0396f0d9faaac9",
+        "pairs": 6000,
+        "labels": {
+          "0": 3000,
+          "1": 3000
+        },
+        "sources": 600,
+        "groups": 600
+      }
+    },
+    "historical_sha256": {
+      "train": "73822d673df1d9fd9f6d034f61f626221706c181a23da66bd789235998664fe8",
+      "test": "e526512d6b4085f677d2920f9d14fb0c7d0130aa006156479a0396f0d9faaac9"
+    }
+  }
+}

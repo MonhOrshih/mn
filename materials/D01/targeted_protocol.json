@@ -1,0 +1,64 @@
+{
+  "model_sha256": {
+    "mbert": "3575d25cb0d5c16166b4b25be4f7ba8a654451eb00091a39b75ebe39374a507a",
+    "xlmr": "986093ac3360bf6fc6b7b41906e4481f5ba1d609944ea6dfc61ed61b087fe243"
+  },
+  "base_epochs": 5,
+  "base_train_sha256": "8d26332c7c518e0a31d9817e69103f34d4b4eaf19b9769a00313ac3de7460ccb",
+  "base_rows": 138943,
+  "seed": 42,
+  "epochs": 1,
+  "batch": 32,
+  "microbatch": 8,
+  "lr": 5e-06,
+  "warmup_fraction": 0.1,
+  "schedule": "linear warmup, decay to 10% of peak",
+  "optimizer": "AdamW",
+  "weight_decay": 0.01,
+  "gradient_norm_cap": 1,
+  "capacity": 2000,
+  "trainable": "last 6 encoder blocks, pooler where present, and classifier",
+  "training_sha256": "1149ff3a2b079d00ce093b40bb26743da5a64444b022f324340cece77728033a",
+  "training_rows": 8192,
+  "labels": [
+    4096,
+    4096
+  ],
+  "composition": {
+    "matched_contrast/targeted/0": 1056,
+    "rehearsal/mn60k/0": 384,
+    "overlap_and_difficulty/paws/0": 768,
+    "difficulty/paws/1": 768,
+    "rehearsal/mn60k/1": 384,
+    "difficulty/paws/0": 768,
+    "overlap_and_difficulty/paws/1": 768,
+    "matched_contrast/targeted/1": 1056,
+    "rehearsal/paws/0": 992,
+    "rehearsal/montree/0": 128,
+    "rehearsal/paws/1": 992,
+    "rehearsal/montree/1": 128
+  },
+  "hard_count": 3072,
+  "hard_errors_by_models": {
+    "1": 1031,
+    "2": 1740,
+    "0": 301
+  },
+  "selection": "Final update only. Same rows and order for both. No evaluation-based selection.",
+  "hard_rule": "Per class, 768 using multiset word Dice >=0.80 for negative or <0.80 for positive, then 768 more unconstrained. Prioritize errors by both, then one, then uncertain; ties by smaller abs(min signed margin).",
+  "primary": "Earlier PAWS-MN validation, 7149. No tuning on validation. Previously used in other experiments.",
+  "secondary": "Previously evaluated 19k benchmark and unseen-sentence subset. Descriptive only.",
+  "validation_sha256": "2aad0eb3fdea130a2b8b2de3cc01dced84e245c13520ac2649308ffa1b958ad6",
+  "benchmark_sha256": {
+    "paws": "fc7f0c21866eb3e358d6bfaa48ca7d33e4a139071b90b9b79378a7399d16906d",
+    "mn60k": "e526512d6b4085f677d2920f9d14fb0c7d0130aa006156479a0396f0d9faaac9",
+    "montree": "242d0eca7274e63e574178b0c6a433600e2d0aa2ec48394aead1264a8f2dc451"
+  },
+  "baseline_train_validation_shared_sentences": 0,
+  "additional_train_validation_shared_sentences": 0,
+  "additional_train_test_shared_sentences": 0,
+  "additional_train_test_shared_group_ids": 0,
+  "contrast_source_sha256": "d76b4c2435617238191a10199526fcdf71fd803912408331818df326ca51cfa0",
+  "preparation_sha256": "d2cfa08e97c58bc71de9b6802afb6f0d0fd9cae66d04408451da5d6a0ce639c3",
+  "mining_code_sha256": "fb82434ac94ea47214f91ae9ffb0f60dcaa7bc8ee3507f38d3a0746e57c6c6c7"
+}

@@ -1,0 +1,66 @@
+{
+  "dataset": "PAWS-Wiki Labeled (Final), locally machine-translated to Mongolian",
+  "language": "mn",
+  "labels": {
+    "0": "non-paraphrase",
+    "1": "paraphrase"
+  },
+  "official_reference": {
+    "repository": "google-research-datasets/paws",
+    "revision": "161ece9501cf0a11f3e48bd356eaa82de46d6a09",
+    "configuration": "labeled_final",
+    "sha256": {
+      "train": "8dc9ad3e5f30ad9a86b290fe236d528ef23a5751fec9a35d99cbacf68ba277cf",
+      "test": "ae342ff12bb84b84b95f468abf5db6cb7c7bd578271299fe9c99be75b8132f4d"
+    },
+    "sizes": {
+      "train": 49401,
+      "test": 8000
+    }
+  },
+  "inputs": {
+    "combined_train.jsonl": "b0ad2f0538112cc7e03fd311db6be570d7fe05083d0db2d73558393880ca1bf1",
+    "combined_test.jsonl": "4078bdacc245edf69d372dd872d0426d65b3dd5a5b7936cca3b1dd519f4ef8a7",
+    "paraphrase_test.jsonl": "7b2963bc0655a081d67f26e20650a62ad00a668583fe5da9207bf5371b0f465d"
+  },
+  "verification": "All local source row indices, original split, English unordered pair hashes, translated pair hashes and labels verified against Google PAWS or the original local translation keys.",
+  "train_selection": "Existing 239,943-row project training cohort, restricted to PAWS with original_split=train. Remove training pairs matching English text anywhere in the full official test or Mongolian text in either available version of the official test, with casefolded NFKC unordered word comparisons.",
+  "train_candidates": 39943,
+  "train_excluded": {},
+  "test_selection": "One row per true official test ID available in the cleaned Mongolian exports. Prefer project archive wording for shared IDs. Do not synthesize missing translations.",
+  "archived_test_ids": 7195,
+  "desktop_test_ids": 7202,
+  "archived_only_ids": 16,
+  "desktop_only_ids": 23,
+  "missing_official_test_ids": 782,
+  "splits": {
+    "train": {
+      "rows": 39943,
+      "labels": {
+        "0": 21788,
+        "1": 18155
+      },
+      "sha256": "b34e7d0f5dd527cfee39291720209b11f746c192281b2214af0899c0a067dea5"
+    },
+    "test": {
+      "rows": 7218,
+      "labels": {
+        "0": 3934,
+        "1": 3284
+      },
+      "sha256": "10118dcebaef2aff450ce3b8e9a4d9c7499fc0537472e9685bc69b7de31d7ad1",
+      "stage": "historical, incomplete translation coverage"
+    }
+  },
+  "leakage": {
+    "normalized_unordered_pair_overlap": 0,
+    "test_rows_by_number_of_endpoints_seen_in_training": {
+      "0": 7218
+    }
+  },
+  "test_translation_audit": {
+    "distinct_normalized_unordered_Mongolian_pairs": 7211,
+    "normalized_unordered_Mongolian_pairs_with_conflicting_labels": 0
+  },
+  "limitation": "Mongolian machine translations have not been independently human-validated."
+}

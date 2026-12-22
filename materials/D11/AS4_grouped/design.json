@@ -1,0 +1,18 @@
+{
+  "scope": "Exploratory follow-up, previously used reports and test results known. No classifier retraining or changes to serving. No test tuning.",
+  "data": "Grouped 7,149 PAWS Dev to fit meta-models. 19,000 test rows for frozen comparisons. Use paired 5 epoch outputs and one fixed 8192-pair additional epoch only.",
+  "primary": "Disagreement-only logistic gate using confidence plus text features versus equal average of 2 base logit vectors on overall test accuracy.",
+  "secondary": "Compare gate with logit-only gate. Compare regularized stacking of both original encoders and both follow-ups versus stacking the original pair, same features. Evaluate hard agreement ceiling and recovery with four scores.",
+  "features": "Signed logit differences, absolute strength for the gate, direction of the XLM-R decision in the gate. Text: multiset word Dice, bigram Dice, absolute relative length difference, log total length, digit multiset difference. Interaction terms between text and decision direction (gate) or logits (stack). No dataset IDs or group IDs used as features.",
+  "penalty_grid": [
+    0.3,
+    3,
+    30,
+    300,
+    3000
+  ],
+  "seed": 42,
+  "selection": "Standardize using each training fold. L2 logistic regression with unpenalized intercept. Select penalty by minimum grouped 5-fold log loss; estimate out-of-fold results by outer grouped 5-fold CV. Refit each on Dev before test evaluation. No threshold fitting, use sign > 0.",
+  "clustering": "Transitive closure using shared normalized Mongolian endpoints, PAWS English endpoints and group IDs across MN60k/MonTree. Group assignment precedes filtering. Accuracy difference intervals via paired cluster resampling of fixed predictions.",
+  "bootstrap": 10000
+}

@@ -1,0 +1,18 @@
+{
+  "config.json": {
+    "sha256": "270e01bb52e55f7516df8fab2ef5f484952ae372b764a6d3ea6cbfff7b7cb165",
+    "bytes": 1089
+  },
+  "tokenizer.json": {
+    "sha256": "acbd420e2269cdc1ef45332d3d5c418be4aef6b8cb5a0b7ccae0893485307153",
+    "bytes": 17098086
+  },
+  "tokenizer_config.json": {
+    "sha256": "f5cfcd759cfe13fc6035e63209a278cd1afe2ffdc3402a79d4db87df45ea8acf",
+    "bytes": 342
+  },
+  "model.safetensors": {
+    "sha256": "579c418cd24cd9307c4fa4e640fa7a501e96698ce1932100a6d5ecfda36c8c57",
+    "bytes": 1116776152
+  }
+}

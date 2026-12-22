@@ -1,0 +1,198 @@
+{
+  "random_rows": {
+    "mt_mt": {
+      "unique_shared_first": 2516,
+      "unique_first_test": 4691,
+      "test_rows_same_first": 2754,
+      "test_rows": 5000,
+      "unique_shared_sentences": 4717,
+      "rows_any": 3426,
+      "distinct_full_pairs": 0,
+      "rows_full": 0
+    },
+    "mn_mt": {
+      "unique_shared_first": 3287,
+      "unique_first_test": 4691,
+      "test_rows_same_first": 3556,
+      "test_rows": 5000,
+      "unique_shared_sentences": 3688,
+      "rows_any": 3970,
+      "distinct_full_pairs": 7,
+      "rows_full": 7
+    },
+    "mt_mn": {
+      "unique_shared_first": 2109,
+      "unique_first_test": 3176,
+      "test_rows_same_first": 4015,
+      "test_rows": 6000,
+      "unique_shared_sentences": 2412,
+      "rows_any": 5047,
+      "distinct_full_pairs": 7,
+      "rows_full": 7
+    },
+    "combined_mt": {
+      "unique_shared_first": 3756,
+      "unique_first_test": 4691,
+      "test_rows_same_first": 4055,
+      "test_rows": 5000,
+      "unique_shared_sentences": 6123,
+      "rows_any": 4826,
+      "distinct_full_pairs": 7,
+      "rows_full": 7
+    },
+    "combined_mn": {
+      "unique_shared_first": 2109,
+      "unique_first_test": 3176,
+      "test_rows_same_first": 4015,
+      "test_rows": 6000,
+      "unique_shared_sentences": 2412,
+      "rows_any": 5047,
+      "distinct_full_pairs": 7,
+      "rows_full": 7
+    },
+    "combined_paws": {
+      "unique_shared_first": 0,
+      "unique_first_test": 5234,
+      "test_rows_same_first": 0,
+      "test_rows": 8000,
+      "unique_shared_sentences": 0,
+      "rows_any": 0,
+      "distinct_full_pairs": 0,
+      "rows_full": 0
+    },
+    "combined_all": {
+      "unique_shared_first": 5649,
+      "unique_first_test": 12734,
+      "test_rows_same_first": 8070,
+      "test_rows": 19000,
+      "unique_shared_sentences": 8292,
+      "rows_any": 9873,
+      "distinct_full_pairs": 14,
+      "rows_full": 14
+    },
+    "shared_pairs_train_train_test_test_cross": [
+      49,
+      0,
+      14
+    ]
+  },
+  "aligned": {
+    "mt_mt": {
+      "unique_shared_first": 0,
+      "unique_first_test": 3137,
+      "test_rows_same_first": 0,
+      "test_rows": 4917,
+      "unique_shared_sentences": 0,
+      "rows_any": 0,
+      "distinct_full_pairs": 0,
+      "rows_full": 0
+    },
+    "mn_mt": {
+      "unique_shared_first": 0,
+      "unique_first_test": 3137,
+      "test_rows_same_first": 0,
+      "test_rows": 4917,
+      "unique_shared_sentences": 0,
+      "rows_any": 0,
+      "distinct_full_pairs": 0,
+      "rows_full": 0
+    },
+    "mt_mn": {
+      "unique_shared_first": 0,
+      "unique_first_test": 3176,
+      "test_rows_same_first": 0,
+      "test_rows": 6000,
+      "unique_shared_sentences": 0,
+      "rows_any": 0,
+      "distinct_full_pairs": 0,
+      "rows_full": 0
+    },
+    "combined_mt": {
+      "unique_shared_first": 0,
+      "unique_first_test": 3137,
+      "test_rows_same_first": 0,
+      "test_rows": 4917,
+      "unique_shared_sentences": 0,
+      "rows_any": 0,
+      "distinct_full_pairs": 0,
+      "rows_full": 0
+    },
+    "combined_mn": {
+      "unique_shared_first": 0,
+      "unique_first_test": 3176,
+      "test_rows_same_first": 0,
+      "test_rows": 6000,
+      "unique_shared_sentences": 0,
+      "rows_any": 0,
+      "distinct_full_pairs": 0,
+      "rows_full": 0
+    },
+    "combined_paws": {
+      "unique_shared_first": 0,
+      "unique_first_test": 5234,
+      "test_rows_same_first": 0,
+      "test_rows": 8000,
+      "unique_shared_sentences": 0,
+      "rows_any": 0,
+      "distinct_full_pairs": 0,
+      "rows_full": 0
+    },
+    "combined_all": {
+      "unique_shared_first": 0,
+      "unique_first_test": 9287,
+      "test_rows_same_first": 0,
+      "test_rows": 18917,
+      "unique_shared_sentences": 0,
+      "rows_any": 0,
+      "distinct_full_pairs": 0,
+      "rows_full": 0
+    },
+    "shared_pairs_train_train_test_test_cross": [
+      56,
+      7,
+      0
+    ]
+  },
+  "paws_conflicts": [
+    {
+      "rows": [
+        [
+          "paws:test:2614",
+          1
+        ],
+        [
+          "paws:test:7200",
+          0
+        ]
+      ],
+      "exact_en": [
+        true,
+        true
+      ],
+      "exact_mn": [
+        true,
+        true
+      ]
+    },
+    {
+      "rows": [
+        [
+          "paws:test:4572",
+          0
+        ],
+        [
+          "paws:test:5043",
+          1
+        ]
+      ],
+      "exact_en": [
+        true,
+        false
+      ],
+      "exact_mn": [
+        true,
+        true
+      ]
+    }
+  ]
+}

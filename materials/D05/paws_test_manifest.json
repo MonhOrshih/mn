@@ -1,0 +1,13 @@
+{
+  "workbook_sha256": "6080f69e8901b5428a80b0e0cb666c611fd648d1e8ed0ae7ee18e99c810e5489",
+  "columns": [
+    "sentence1_mn",
+    "sentence2_mn"
+  ],
+  "test_sha256": "fc7f0c21866eb3e358d6bfaa48ca7d33e4a139071b90b9b79378a7399d16906d",
+  "rows": 8000,
+  "labels": {
+    "0": 4464,
+    "1": 3536
+  }
+}

@@ -1,0 +1,57 @@
+<!doctype html><html lang="mn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Өгүүлбэрийн хос үнэлэх · __SLOT__</title><style>body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#17212b;line-height:1.55}main{max-width:850px;margin:auto;padding:24px}h1{font-size:26px;margin:0 0 12px}h2{font-size:18px;margin:0 0 14px}section{background:white;padding:22px;border:1px solid #d7dce2;border-radius:10px;margin:16px 0}label{display:block;margin:9px 0}input[type=text],textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid #a8b3be;border-radius:5px}textarea{min-height:85px}button{font:inherit;border:1px solid #8092a4;border-radius:6px;background:white;padding:8px 14px;cursor:pointer;margin:5px 6px 5px 0}button.primary{background:#164f79;color:white;border-color:#164f79}button:disabled{opacity:.45;cursor:default}.muted{color:#52606d;font-size:14px}.sentence{font-size:19px;margin:10px 0 20px;padding:14px;background:#f0f4f7;border-radius:6px}.choice{padding:10px;border:1px solid #c6d0d8;border-radius:6px}.choice input{margin-right:9px}#status{min-height:24px;color:#164f79}.toolbar{display:flex;flex-wrap:wrap;gap:4px}progress{width:100%;height:15px}.notice{font-size:14px}input[type=checkbox]{margin-right:8px}@media(max-width:600px){main{padding:12px}section{padding:15px}.sentence{font-size:17px}h1{font-size:22px}}</style><main>
+<h1>Өгүүлбэрийн хос үнэлэх · Үнэлэгч __SLOT__</h1>
+<p>Хоёр өгүүлбэрийн үндсэн мэдээлэл ижил байгаа эсэхийг тус бүрд нь үнэлнэ. Нөгөө үнэлэгчийн хариу болон загварын хариуг харахгүй.</p>
+<section><h2>Үнэлэх заавар</h2><p><strong>1 · Ижил:</strong> гол үйл явдал, оролцогчийн үүрэг, тоо, цаг, үгүйсгэл зэрэг үндсэн мэдээлэл хоёр талдаа хадгалагдсан.</p><p><strong>0 · Өөр:</strong> үндсэн мэдээлэл зөрсөн, чухал зүйл нэмэгдсэн эсвэл хасагдсан. Нэг сэдэвтэй, олон ижил үгтэй байх нь дангаараа тэнцүү гэж үзэхэд хангалтгүй.</p><p><strong>Эргэлзээтэй:</strong> гаднын нөхцөлгүйгээр шийдэх боломжгүй эсвэл найруулга хоёрдмол. Шалтгаанаа бичнэ.</p><p class="notice">Өгүүлбэрийн мэдээлэл бодит амьдралд үнэн эсэхийг бус, энэ хоёр өгүүлбэр хоорондоо ижил мэдээлэл илэрхийлж байгаа эсэхийг үнэлнэ. Хосууд нь мэдээний эхэд тулгуурлан дахин найруулсан туршилтын өгүүлбэрүүд юм.</p></section>
+<section><label>Үнэлэгчийн өөрийн код<input id="reviewer" type="text" autocomplete="off" placeholder="Нөгөө үнэлэгчээс ялгаатай код"></label><label><input id="independent" type="checkbox">Бусад үнэлэгчийн шошгыг харалгүй бие даан үнэлсэн.</label><label><input id="blind" type="checkbox">Эдгээр хосын загварын хариуг хараагүй.</label><p class="muted">Интернетээр мэдээлэл илгээхгүй. Хөтөчийн түр хадгалалт боломжгүй байж болох тул JSON файлаа татаж хадгална.</p><div class="toolbar"><button id="draft">Дутуу үнэлгээг хадгалах</button><button id="export" class="primary">Бүрэн үнэлгээг татах</button></div><label class="muted">Өөрийн өмнө хадгалсан JSON файлыг импортлох<input id="import" type="file" accept=".json,application/json"></label><p id="status" role="status" aria-live="polite"></p><p id="count"></p><progress id="progress" max="48" value="0"></progress></section>
+<section><h2 id="position"></h2><div class="muted">Өгүүлбэр А</div><p id="first" class="sentence"></p><div class="muted">Өгүүлбэр Б</div><p id="second" class="sentence"></p><label class="choice"><input type="radio" name="label" value="1">1 · Ижил</label><label class="choice"><input type="radio" name="label" value="0">0 · Өөр</label><label class="choice"><input type="radio" name="label" value="uncertain">Эргэлзээтэй</label><label>Тайлбар / эргэлзээний шалтгаан<textarea id="reason"></textarea></label><div class="toolbar"><button id="prev">Өмнөх</button><button id="next" class="primary">Дараах</button><button id="unanswered">Шошголоогүй хос</button></div></section>
+</main><script>
+const HASH="8328b611999f49c2f23975222d88bda103118be612fcbfa69f49f84ea733a6c0";
+const SLOT="__SLOT__";
+const PAIRS=__PAIR_JSON__;
+const KEY='mongolian_pair_review_'+HASH+'_'+SLOT;
+let current=0;
+let state={reviewer_id:'',independent:false,blind:false,answers:{}};
+for(const row of PAIRS)state.answers[row.id]={label:null,reason:''};
+function makePayload(source){
+  return {reviewer_id:source.reviewer_id.trim(),independent:source.independent===true,model_predictions_seen:source.blind!==true,candidates_sha256:HASH,form_slot:SLOT,
+    annotations:PAIRS.map(row=>({id:row.id,label:source.answers[row.id]?.label??null,reason:source.answers[row.id]?.reason??''}))};
+}
+function errors(source,complete){
+  const result=[];
+  if(complete&&!source.reviewer_id.trim())result.push('Үнэлэгчийн кодоо оруулна уу.');
+  if(complete&&!source.independent)result.push('Бие даан үнэлсэн гэдгээ тэмдэглэнэ үү.');
+  if(complete&&!source.blind)result.push('Загварын хариуг хараагүй гэдгээ тэмдэглэнэ үү.');
+  for(const row of PAIRS){const answer=source.answers[row.id];const valid=answer&&(answer.label===0||answer.label===1||answer.label==='uncertain');if(complete&&!valid)result.push(row.id+': шошго дутуу.');if(valid&&answer.label==='uncertain'&&!answer.reason.trim()&&complete)result.push(row.id+': эргэлзээний шалтгаанаа бичнэ үү.');}
+  return result;
+}
+function importPayload(payload){
+  if(payload.candidates_sha256!==HASH)throw Error('Өөр өгөгдлийн файл байна.');
+  if(payload.form_slot&&payload.form_slot!==SLOT)throw Error('Нөгөө үнэлэгчийн файл байна. Түүний шошгыг импортлохгүй.');
+  if(!Array.isArray(payload.annotations))throw Error('annotations жагсаалт алга.');
+  const next={reviewer_id:String(payload.reviewer_id||''),independent:payload.independent===true,blind:payload.model_predictions_seen===false,answers:{}};
+  const validIds=new Set(PAIRS.map(row=>row.id));
+  for(const item of payload.annotations){if(!validIds.has(item.id)||next.answers[item.id])throw Error('Танихгүй эсвэл давхардсан хосын код.');if(!(item.label===null||item.label===0||item.label===1||item.label==='uncertain'))throw Error('Буруу шошго.');next.answers[item.id]={label:item.label,reason:String(item.reason||'')};}
+  for(const row of PAIRS)if(!next.answers[row.id])next.answers[row.id]={label:null,reason:''};
+  return next;
+}
+function el(id){return document.getElementById(id);}
+function updateProgress(){const n=PAIRS.filter(r=>[0,1,'uncertain'].includes(state.answers[r.id].label)).length;el('progress').value=n;el('count').textContent=n+' / '+PAIRS.length+' хос тэмдэглэсэн';}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(makePayload(state)));el('status').textContent='Энэ хөтөч дээр түр хадгаллаа. JSON файлаа мөн татаж хадгалаарай.';}catch(e){el('status').textContent='Хөтөчийн түр хадгалалт боломжгүй. JSON файлаа татаж хадгалаарай.';}updateProgress();}
+function render(){const row=PAIRS[current],answer=state.answers[row.id];el('position').textContent=(current+1)+' / '+PAIRS.length+' · '+row.id;el('first').textContent=row.text1;el('second').textContent=row.text2;for(const input of document.querySelectorAll('input[name=label]'))input.checked=(input.value==='uncertain'?'uncertain':Number(input.value))===answer.label;el('reason').value=answer.reason;el('prev').disabled=current===0;el('next').disabled=current===PAIRS.length-1;updateProgress();}
+function syncIdentity(){el('reviewer').value=state.reviewer_id;el('independent').checked=state.independent;el('blind').checked=state.blind;}
+function download(complete){const issues=errors(state,complete);if(issues.length){el('status').textContent=issues.slice(0,3).join(' ');return;}const blob=new Blob([JSON.stringify(makePayload(state),null,2)+'\n'],{type:'application/json;charset=utf-8'});const url=URL.createObjectURL(blob);const anchor=document.createElement('a');anchor.href=url;anchor.download='reviewer_'+SLOT.toLowerCase()+(complete?'':'_draft')+'.json';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);el('status').textContent=complete?'Бүрэн үнэлгээг JSON файл болгон татлаа.':'Дутуу үнэлгээг үргэлжлүүлэхээр хадгаллаа.';}
+function initialize(){
+  try{const saved=localStorage.getItem(KEY);if(saved)state=importPayload(JSON.parse(saved));}catch(e){el('status').textContent='Өмнөх түр хадгалалтыг уншиж чадсангүй. JSON файлаа импортолж болно.';}
+  syncIdentity();render();
+  el('reviewer').addEventListener('input',event=>{state.reviewer_id=event.target.value;persist();});
+  el('independent').addEventListener('change',event=>{state.independent=event.target.checked;persist();});
+  el('blind').addEventListener('change',event=>{state.blind=event.target.checked;persist();});
+  for(const input of document.querySelectorAll('input[name=label]'))input.addEventListener('change',event=>{state.answers[PAIRS[current].id].label=event.target.value==='uncertain'?'uncertain':Number(event.target.value);persist();});
+  el('reason').addEventListener('input',event=>{state.answers[PAIRS[current].id].reason=event.target.value;persist();});
+  el('prev').addEventListener('click',()=>{if(current>0){current--;render();}});el('next').addEventListener('click',()=>{if(current<PAIRS.length-1){current++;render();}});
+  el('unanswered').addEventListener('click',()=>{const found=PAIRS.findIndex(row=>state.answers[row.id].label===null);if(found>=0){current=found;render();}else el('status').textContent='Бүх хосыг тэмдэглэсэн байна.';});
+  el('draft').addEventListener('click',()=>download(false));el('export').addEventListener('click',()=>download(true));
+  el('import').addEventListener('change',async event=>{try{const file=event.target.files[0];if(!file)return;state=importPayload(JSON.parse(await file.text()));syncIdentity();render();persist();}catch(e){el('status').textContent=e.message;}});
+}
+if(typeof document!=='undefined')initialize();
+</script></html>

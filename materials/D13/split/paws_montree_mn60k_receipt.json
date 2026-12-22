@@ -1,0 +1,19 @@
+{
+  "dataset": "paws_montree_mn60k",
+  "rows": 139026,
+  "source_counts": {
+    "paws": 39943,
+    "montree": 45083,
+    "mn60k": 54000
+  },
+  "labels_0_1": [
+    49462,
+    89564
+  ],
+  "parts": {
+    "paws": "b34e7d0f5dd527cfee39291720209b11f746c192281b2214af0899c0a067dea5",
+    "montree": "8e425acd7931d0ac206e68ede2d7ea149d92f296a478e7f3ef18fbe50cf6dc94",
+    "mn60k": "73822d673df1d9fd9f6d034f61f626221706c181a23da66bd789235998664fe8"
+  },
+  "data_sha256": "6cbd838e41ebff46c65ffd6e529913da551878ab3b13c39aab97f934e9874c4f"
+}

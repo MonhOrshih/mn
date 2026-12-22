@@ -1,0 +1,10 @@
+{
+  "combined_validation.jsonl_data_mn_original": "f82d9bb80cb6bcb628b0a787952ad47b04c4c9730ebac84d08e65d7ed50568ff",
+  "combined_validation.jsonl_data_en": "80761226930ae1d6c715983af7a036cf8fb01e3271c32e341a00da362ea7ff02",
+  "dev.jsonl_data": "d824d550aa48c312967c89b102573f3452a62463a1d61e9eb840ed6ca996fe21",
+  "paws.jsonl_validation": "2aad0eb3fdea130a2b8b2de3cc01dced84e245c13520ac2649308ffa1b958ad6",
+  "combined_test.jsonl_data_mn_original": "4078bdacc245edf69d372dd872d0426d65b3dd5a5b7936cca3b1dd519f4ef8a7",
+  "combined_test.jsonl_data_en": "0845c08cd94a217e2fc2a4836485269a010133e64e1289b195621d80843946f3",
+  "test.jsonl_data": "03d236378ee4e2e034399f29cf3cc6b35602b219926136f2ae8072f6440d226d",
+  "paws-test.jsonl_paws-mn-corrected": "fc7f0c21866eb3e358d6bfaa48ca7d33e4a139071b90b9b79378a7399d16906d"
+}

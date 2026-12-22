@@ -1,0 +1,10 @@
+{
+  "test_jsonl_sha256": "6e089029c3ff5e67b28889c02adee285ca1afd4d1abf21cc54e748f893b2cfd4",
+  "all_rules_py_sha256": "b09439ed990d0152f335c571acffee5ff31d20d72dfac689b8683ff1456511d1",
+  "readme_sha256": "433ea6d512b605d45a5fb2a30ec54c5bcca4c298ae4ea1a1193afbfc1fec19f0",
+  "source_count": 1463,
+  "rows": 6751,
+  "rows_with_rule": 2047,
+  "distinct_rules_used": 444,
+  "all_rule_files": 1073
+}
